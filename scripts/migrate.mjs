@@ -18,9 +18,11 @@ try {
   for (const name of readdirSync('supabase/migrations').filter(n => n.endsWith('.sql')).sort()) {
     const sql = readFileSync(`supabase/migrations/${name}`, 'utf8');
     const hash = createHash('sha256').update(sql).digest('hex');
+    const normalized = sql.replace(/\r\n/g, '\n');
+    const equivalentHashes = [hash, ...[normalized, normalized.replace(/\n/g, '\r\n')].map(text => createHash('sha256').update(text).digest('hex'))];
     const prior = await client.query('select sha256 from waterpulse_migrations.history where name=$1', [name]);
     if (prior.rows.length) {
-      if (prior.rows[0].sha256 !== hash) throw new Error(`Previously applied migration differs: ${name}`);
+      if (!equivalentHashes.includes(prior.rows[0].sha256)) throw new Error(`Previously applied migration differs: ${name}`);
       console.log(`Already applied: ${name}`);
       continue;
     }

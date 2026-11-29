@@ -14,8 +14,8 @@
   "scripts": {
     "dev:app": "vite apps/pwa --host 127.0.0.1 --port 5173",
     "dev:site": "vite apps/website --host 127.0.0.1 --port 5174",
-    "build:app": "vite build apps/pwa",
-    "build:site": "vite build apps/website",
+    "build:app": "vite build apps/pwa && node scripts/release-metadata.mjs pwa",
+    "build:site": "vite build apps/website && node scripts/release-metadata.mjs website",
     "preview:app": "vite preview apps/pwa --host 127.0.0.1 --port 4173",
     "preview:site": "vite preview apps/website --host 127.0.0.1 --port 4174",
     "icons": "node scripts/gen-icons.mjs",
