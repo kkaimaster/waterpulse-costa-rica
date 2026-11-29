@@ -124,7 +124,6 @@ export function App() {
 
 function ServiceWorkerBanner() {
   const [updateReady, setUpdateReady] = useState(false);
-  const [installed, setInstalled] = useState(false);
 
   useEffect(() => {
     if (!('serviceWorker' in navigator) || !import.meta.env.PROD) return;
@@ -137,9 +136,8 @@ function ServiceWorkerBanner() {
             if (worker.state === 'installed' && navigator.serviceWorker.controller) setUpdateReady(true);
           });
         });
-        setInstalled(true);
       })
-      .catch(() => setInstalled(false));
+      .catch(() => undefined);
   }, []);
 
   if (!updateReady) return null;
