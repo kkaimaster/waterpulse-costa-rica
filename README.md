@@ -37,9 +37,7 @@ No real payments, no real dispatch, no IoT, no water-safety certification, no pe
   input+result snapshots, and SECURITY DEFINER RPCs (`start_demo`, `save_plan`,
   `update_config`, `preview_plan`, `record_stock`, `update_zone`, `update_tank`,
   `delete_demo`) recompute allocation server-side in PL/pgSQL with bigint math.
-- The PWA prefers the cloud backend and falls back to a clearly-labelled **LOCAL SAMPLE
-  PREVIEW** (browser storage, red banner, "not cloud-saved" tags) whenever anonymous
-  auth/migrations are unavailable. Success is never faked.
+- The PWA uses the cloud backend for authoritative saves. Connection failures show retry and preserve drafts. A clearly labelled **LOCAL SAMPLE PREVIEW** requires an explicit separate choice and does not satisfy cloud persistence.
 
 ## Getting started
 
@@ -67,7 +65,7 @@ two deployed surfaces. **Never commit `.env`.**
    (session pooler): `npx supabase db push` with `SUPABASE_DB_URL` set, or run the SQL in
    `supabase/migrations/*` from your SQL editor.
 2. Authentication → Providers → enable **Anonymous users**.
-3. Optional hardening: Turnstile CAPTCHA (site key in `.env`, secret in dashboard).
+3. Required abuse protection: Turnstile CAPTCHA (site key in `.env`, secret in dashboard).
    See `docs/critical-while-you-away.txt` for the exact steps and current blockers.
 
 ## Testing
@@ -102,8 +100,7 @@ auth/data responses; audit events are non-identifying; retention 30 days (sessio
 
 Data provenance and limitations live in `data/README.md`, `data/sources.json` and the
 per-profile `limits` fields. Third-party content is linked and paraphrased only; the
-hackathon guide is not redistributed here. AI coding assistance (Codex/Voyager under
-Gemini-class models) was used with human review of every commit; core allocation math is
+hackathon guide is not redistributed here. AI assistance was used for research, planning, implementation and verification. Human release review remains required; core allocation math is
 pair-implemented (TypeScript reference + PL/pgSQL canonical) and cross-checked against an
 independently supplied oracle. The willingness-to-pay/revenue hypothesis is intentionally
 unevaluated per owner instruction.
@@ -114,3 +111,7 @@ See `docs/dev-tracker-v1.0.md` (live statuses, evidence, defect log, decisions) 
 `docs/critical-while-you-away.txt` for current deployment notes. Planning documents in
 `docs/` are drafts reconciled against actual implementation as the tracker records
 evidence; nothing in this repo claims verified real-world impact.
+
+## Current candidate verification
+
+Branch: `feature/wp03-scaffold`. Supabase migrations 0001–0005 are applied. Cloud API save/retrieve, idempotency, isolation and denied direct writes passed; CAPTCHA rejects tokenless signup. Both Pages projects are configured; deployment verification is recorded in `evidence/verification.md`. The full dossier revision remains deferred. Physical iPhone and screen-reader testing remain owner steps.

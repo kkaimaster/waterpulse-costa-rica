@@ -1,3 +1,5 @@
+> Current implementation record — 2026-11-29 (America/Toronto): CANDIDATE, NOT FINAL HAND-IN. Owner: Kaushal Kathiria, solo. App project: https://waterpulse-cr-app.pages.dev ; website project: https://waterpulse-cr-site.pages.dev . Verify successful deployment before treating these as live. Exact deployed SHA will be recorded in evidence/deployment.json. Version remains 0.1.0 candidate; no v1.0.0 tag or submission is claimed. Midpoint not filed. Full prior dossier revision deferred. Physical-phone evidence remains pending.
+
 # 09 | Final consolidated submission — judge hand-in
 
 **DRAFT — NOT READY FOR FINAL SUBMISSION.** Planned release v1.0.0. Team: Kaushal Kathiria (solo; use official ID if different). Organizer cutoff supplied by team: 29 November 2026, 3:00 PM EST (America/Toronto). Replace pending fields with verified release evidence; keep honest limitations. One fixed submission record under one team ID.

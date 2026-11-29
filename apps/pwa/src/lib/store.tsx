@@ -65,6 +65,10 @@ export function AppProvider({
   const [error, setError] = useState<string | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
 
+  useEffect(() => backend?.subscribe?.(() => {
+    void backend.refresh().then(setSession).catch(() => setError('NETWORK'));
+  }), [backend]);
+
   useEffect(() => {
     const on = () => setOnline(true);
     const off = () => setOnline(false);
@@ -131,8 +135,7 @@ export function AppProvider({
     setBusy(true);
     try {
       await backend.deleteDemo();
-      const fresh = await backend.getSession();
-      setSession(fresh);
+      setSession(null);
       setError(null);
     } catch (e) {
       setError((e as Error).message || 'ERROR');

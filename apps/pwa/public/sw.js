@@ -16,7 +16,7 @@ self.addEventListener('install', (event) => {
     caches
       .open(VERSION)
       .then((cache) => cache.addAll(SHELL.map((url) => new Request(url, { cache: 'reload' }))))
-      .then(() => self.skipWaiting()),
+      ,
   );
 });
 
@@ -36,7 +36,7 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET' || url.origin !== self.location.origin || request.headers.has('authorization')) return;
   if (url.pathname.startsWith('/rest/') || url.pathname.startsWith('/auth/')) return;
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).catch(() => caches.match('/index.html').then((r) => r || Response.error())));
@@ -47,7 +47,7 @@ self.addEventListener('fetch', (event) => {
       if (cached) return cached;
       return fetch(request)
         .then((response) => {
-          if (response.ok && !url.pathname.startsWith('/api/')) {
+          if (response.ok && (url.pathname.startsWith('/assets/') || SHELL.includes(url.pathname))) {
             const copy = response.clone();
             caches.open(VERSION).then((cache) => cache.put(request, copy));
           }

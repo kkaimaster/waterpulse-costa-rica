@@ -230,3 +230,11 @@ label { font-weight: 600; }
 
 .right-note { font-size: 0.8rem; color: var(--ink-2); }
 .muted { color: var(--ink-2); }
+
+/* Core controls remain usable at phone sizes and with enlarged text. */
+button,.btn,input,select,nav.mainnav a { min-height:44px; }
+.tag,.stat .label,.stat .note,.right-note { font-size:.875rem; }
+.stack,.surface,fieldset { min-width:0; }
+p,code,dd { overflow-wrap:anywhere; }
+input[type='checkbox'],input[type='radio'] { min-height:auto; width:22px; height:22px; flex-shrink:0; }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }

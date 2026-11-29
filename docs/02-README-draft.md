@@ -1,3 +1,5 @@
+> Current implementation record — 2026-11-29 (America/Toronto): The root README is the current setup guide. Supabase cloud persistence is verified through the public API and browser E2E before CAPTCHA activation. CAPTCHA enforcement is now enabled. Permanent Pages project hostnames are allocated; production smoke checks remain pending.
+
 # 02 | README & application usage instructions
 
 **DRAFT — pre-implementation.** Project: WaterPulse Costa Rica · Release target v1.0.0 · Team: Kaushal Kathiria (solo). Replace every PENDING item only with verified information. This is the proposed root README, not proof of a deployed service.

@@ -8,7 +8,8 @@ const sql = readFileSync('supabase/migrations/202611290001_core.sql', 'utf8');
 const MIGRATION_APPLIED = process.env.SUPABASE_MIGRATIONS_APPLIED === '1';
 
 async function connect(): Promise<pg.Client> {
-  const client = new pg.Client({ connectionString: DB_URL, ssl: { rejectUnauthorized: false } });
+  const local = DB_URL && ['127.0.0.1', 'localhost'].includes(new URL(DB_URL).hostname);
+  const client = new pg.Client({ connectionString: DB_URL, ssl: local ? false : { rejectUnauthorized: true, ca: readFileSync('.local/supabase-ca.crt','utf8') } });
   await client.connect();
   return client;
 }
@@ -54,8 +55,11 @@ describe.skipIf(!DB_URL || !MIGRATION_APPLIED)('database security boundary (requ
         expect(await expectPermissionDenied(client, `update public.demo_sessions set revision = revision + 1`)).toBe('DENIED');
         expect(await expectPermissionDenied(client, `delete from public.plans`)).toBe('DENIED');
         // RLS: without a JWT, owner_uid=auth.uid() evaluates to null, so zero rows are visible.
-        const visible = await client.query('select count(*)::int as n from public.demo_sessions');
-        expect(visible.rows[0].n).toBe(0);
+        if (role === 'anon') expect(await expectPermissionDenied(client, 'select * from public.demo_sessions')).toBe('DENIED');
+        else {
+          const visible = await client.query('select count(*)::int as n from public.demo_sessions');
+          expect(visible.rows[0].n).toBe(0);
+        }
         await client.query('reset role');
       }
     } finally {
@@ -87,7 +91,7 @@ describe.skipIf(!DB_URL || !MIGRATION_APPLIED)('database security boundary (requ
       const result = await client.query('select data from waterpulse_private.fixture where id=true');
       const baseline = JSON.parse(readFileSync('data/moracia-sample.json', 'utf8'));
       const embedded = result.rows[0].data;
-      expect(JSON.stringify(embedded)).toEqual(JSON.stringify(baseline));
+      expect(embedded).toEqual(baseline);
     } finally {
       await client.end();
     }

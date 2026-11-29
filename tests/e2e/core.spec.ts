@@ -5,7 +5,8 @@ test.describe('Core demo task (PWA)', () => {
     await page.goto('/');
 
     await expect(page.locator('div[role="note"]')).toContainText('SAMPLE data');
-    // The backend may be cloud or labelled local preview; both are acceptable states for this test.
+    // Cloud acceptance must never pass using browser-only storage.
+    await expect(page.getByText(/LOCAL SAMPLE PREVIEW/)).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
     // Dashboard: known sample numbers must render.
@@ -19,6 +20,7 @@ test.describe('Core demo task (PWA)', () => {
     const pooled = page.getByRole('radio', { name: /Pooled simulation/ });
     await expect(pooled).toBeChecked();
 
+    await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Preview allocation' }).click();
 
     // Oracle values from expected-baseline.json (pooled).
@@ -36,7 +38,10 @@ test.describe('Core demo task (PWA)', () => {
     await expect(page.locator('main')).toContainText('10,500 L');
 
     // Persistence: reload the page and open the plan from the list — must match exactly.
+    const savedUrl = page.url();
     await page.reload();
+    await expect(page).toHaveURL(savedUrl);
+    await expect(page.locator('main')).toContainText('Database (Supabase)');
     await page.getByRole('link', { name: 'Plans', exact: true }).click();
     const row = page.locator('table a[href^="/plans/"]').first();
     await expect(row).toBeVisible();

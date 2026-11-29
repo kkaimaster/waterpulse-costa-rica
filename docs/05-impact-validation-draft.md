@@ -1,3 +1,5 @@
+> Current implementation record — 2026-11-29 (America/Toronto): Observed demo allocation matches the supplied oracle. Real-world impact, operator validation, payer and willingness-to-pay remain unevaluated. Database persistence is a software result, not evidence of improved water service.
+
 # 05 | Impact measurement & validation plan
 
 **DRAFT — no real-world impact established.** SDG 6.1 concerns universal, equitable access to safe and affordable drinking water. WaterPulse addresses coordination and availability only; safety, accessibility on premises, continuity and affordability need external evidence. No field interviews, deployment, endorsement or pilot outcomes are claimed.

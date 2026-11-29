@@ -1,3 +1,5 @@
+> Current implementation record — 2026-11-29 (America/Toronto): Cloud schema is applied and cloud persistence/isolation tests pass. New simulated workflows and admin edits are implemented. Zone/tank creation and removal remain unavailable. Physical-phone, screen-reader, full realtime and deployment verification remain pending. No actual government messages, payments, dispatch or water-safety certification occur.
+
 # 06 | Known limitations & unverified assumptions
 
 **DRAFT — update against the actual release.** These are known research/design limitations; implementation observations are pending.

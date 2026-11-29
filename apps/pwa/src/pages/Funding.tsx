@@ -1,68 +1,21 @@
+import { useState } from 'react';
 import { formatNumber } from '@waterpulse/ui';
 import { useApp } from '../lib/store';
+import { useMutation } from '../lib/mutation';
 
-export function Funding() {
-  const { t, lang, session, backendMode } = useApp();
-  const config = session?.state.config as unknown as Record<string, unknown> | undefined;
-  const installedCost = typeof config?.installed_cost_crc === 'number' ? config.installed_cost_crc : null;
-  const fxRate = typeof config?.fx_crc_per_usd === 'string' ? Number(config.fx_crc_per_usd) : typeof config?.fx_crc_per_usd === 'number' ? config.fx_crc_per_usd : null;
-  const fxStatus = typeof config?.fx_status === 'string' ? config.fx_status : '';
-  const campaigns = session?.state.campaigns ?? [];
-  const pledges = session?.state.pledges ?? [];
-  const pledgedTotal = pledges.reduce((a, p) => a + p.amount_crc, 0);
-
-  return (
-    <section className="stack">
-      <h1>{t('funding.title')}</h1>
-      <p className="notice warn">{t('funding.desc')}</p>
-      {config && (
-        <div className="stat-grid">
-          <div className="stat">
-            <div className="label">{t('funding.goal')}</div>
-            <div className="value">₡ {formatNumber(installedCost, lang)}</div>
-            <div className="note">capacity {formatNumber(22000, lang, 'L')} / tank × scenario</div>
-          </div>
-          <div className="stat">
-            <div className="label">{t('funding.pledged')}</div>
-            <div className="value">₡ {formatNumber(pledgedTotal, lang)}</div>
-          </div>
-          <div className="stat">
-            <div className="label">{t('funding.received')}</div>
-            <div className="value">₡ {formatNumber(0, lang)}</div>
-            <div className="note">{t('common.sample')} — {backendMode === 'cloud' ? t('common.sample') : t('plans.localSuffix')}</div>
-          </div>
-          <div className="stat">
-            <div className="label">{t('funding.fx')}</div>
-            <div className="value">₡ {formatNumber(fxRate, lang)} / USD</div>
-            <div className="note">{fxStatus === 'illustrative_undated' ? 'illustrative, undated' : fxStatus}</div>
-          </div>
-        </div>
-      )}
-      {campaigns.length > 0 && (
-        <div className="table-scroll">
-          <table className="data">
-            <thead>
-              <tr>
-                <th scope="col">Campaign</th>
-                <th scope="col">Zone</th>
-                <th scope="col">Goal ₡</th>
-                <th scope="col">Confirmed support ₡</th>
-              </tr>
-            </thead>
-            <tbody>
-              {campaigns.map((c) => (
-                <tr key={c.id}>
-                  <td>{c.id}</td>
-                  <td>{c.zone_id}</td>
-                  <td>{formatNumber(c.goal_crc, lang)}</td>
-                  <td>{formatNumber(c.confirmed_support_crc, lang)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      <p className="notice">{t('funding.pendingWP21')}{backendMode !== 'cloud' ? ' ' + t('admin.needsCloud') : ''}</p>
-    </section>
-  );
+export function Funding(){
+ const {t,lang,session,backendMode}=useApp();const {run,busy,message}=useMutation();
+ const [count,setCount]=useState(1);const en=lang==='en';const label=(a:string,b:string)=>en?a:b;
+ const c=session?.state.config;const installed=Number(c?.installed_cost_crc??0),rate=Number(c?.fx_crc_per_usd??0);
+ const pledged=(session?.state.pledges??[]).filter(p=>p.status==='pledged').reduce((a,p)=>a+p.amount_crc,0);
+ const received=(session?.state.pledges??[]).filter(p=>p.status==='received_simulated').reduce((a,p)=>a+p.amount_crc,0);
+ const currency=(n:number)=>'CRC '+formatNumber(n,lang);
+ return <section className="stack"><h1>{t('funding.title')}</h1><p className="notice warn">{label('Fictional pledges only. No money or personal details are collected. Funding never changes water priority.','Solo promesas ficticias. No se recaudan fondos ni datos personales. El financiamiento nunca cambia la prioridad del agua.')}</p>
+ <div className="surface stack"><h2>{label('Infrastructure scenario','Escenario de infraestructura')}</h2><label>{label('Additional tanks (configurable)','Tanques adicionales (configurable)')} <input type="number" min="1" max="100" step="1" value={count} onChange={e=>setCount(Math.max(1,Math.min(100,Math.floor(Number(e.target.value)||1))))}/></label><p>{label('Storage capacity; not available water','Capacidad de almacenamiento; no es agua disponible')}: {formatNumber(count*22000,lang,'L')}</p><p>{label('Illustrative installed allowance','Provisión ilustrativa de instalación')}: {currency(count*installed)} · {label('Excludes land, major pipes and operation','Excluye terreno, tuberías principales y operación')}</p><p>{label('Approximate USD, illustrative undated rate','USD aproximado, tasa ilustrativa sin fecha')}: {rate>0?formatNumber(count*installed/rate,lang):t('common.unknown')} USD ({formatNumber(rate,lang)} CRC/USD)</p></div>
+ <div className="stat-grid"><div className="stat"><h2>{label('Promised','Prometido')}</h2>{currency(pledged)}</div><div className="stat"><h2>{label('Received (simulated)','Recibido (simulado)')}</h2>{currency(received)}</div><div className="stat"><h2>{label('Actual funds received','Fondos reales recibidos')}</h2>CRC 0</div></div>
+ <form className="surface stack" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void run('create_pledge',{campaign_id:String(f.get('campaign')),amount_crc:Number(f.get('amount')),kind:String(f.get('kind'))});}}><h2>{label('Add a sample pledge','Añadir promesa de ejemplo')}</h2><label>{label('Campaign','Campaña')} <select name="campaign">{session?.state.campaigns?.map(c=><option key={c.id} value={c.id}>{c.zone_id} · {currency(c.goal_crc)}</option>)}</select></label><label>{label('Kind','Tipo')} <select name="kind"><option value="individual">{label('Individual','Individual')}</option><option value="corporate">CSR</option><option value="materials">{label('Materials (estimated CRC value)','Materiales (valor CRC estimado)')}</option><option value="transport">{label('Transport (estimated CRC value)','Transporte (valor CRC estimado)')}</option></select></label><label>{label('Amount / estimated value (CRC)','Monto / valor estimado (CRC)')} <input required name="amount" type="number" min="1" max="1000000000" step="1" defaultValue="10000"/></label><button disabled={busy||backendMode!=='cloud'}>{label('Save fictional pledge','Guardar promesa ficticia')}</button></form>
+ {message&&<p className="notice" role="status">{message}</p>}
+ {session?.state.campaigns?.map(c=>{const total=(session.state.pledges??[]).filter(p=>p.campaign_id===c.id&&p.status!=='cancelled').reduce((a,p)=>a+p.amount_crc,0);return <p className="notice" key={c.id}>{c.zone_id} · {label('Goal','Meta')}: {currency(c.goal_crc)} · {label('Confirmed support (sample)','Apoyo confirmado (ejemplo)')}: {currency(c.confirmed_support_crc)} · {label('Uncovered scenario','Escenario sin cobertura')}: {currency(Math.max(0,c.goal_crc-c.confirmed_support_crc-total))}{total+c.confirmed_support_crc>c.goal_crc&&' · '+label('Pledges exceed the illustrative goal','Las promesas superan la meta ilustrativa')}</p>;})}
+ {session?.state.pledges?.map(p=><article className="surface row" key={p.id}><span>{p.id} · {p.kind} · {currency(p.amount_crc)} · {p.status}</span>{p.status==='pledged'&&<><button disabled={busy||backendMode!=='cloud'} onClick={()=>void run('transition_pledge',{id:p.id,status:'received_simulated'})}>{label('Mark received in simulation','Marcar recibido en simulación')}</button><button disabled={busy||backendMode!=='cloud'} onClick={()=>void run('transition_pledge',{id:p.id,status:'cancelled'})}>{label('Cancel pledge','Cancelar promesa')}</button></>}</article>)}
+ <p className="notice">{label('Real collection would require an authorized ASADA/nonprofit partner, approvals and financial controls. No partner is committed.','La recaudación real requeriría una ASADA u organización autorizada, aprobaciones y controles financieros. No hay socios comprometidos.')}</p></section>;
 }
