@@ -47,3 +47,5 @@ export function formatPercent(value: number | null, lang: Lang): string {
 }
 
 export type { Lang, Localized, Theme };
+export { detectLang, storeLang, t, loc } from './i18n';
+export { detectTheme, storeTheme } from './theme';

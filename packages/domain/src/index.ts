@@ -1,4 +1,4 @@
-import { z } from 'zod';
+﻿import { z } from 'zod';
 import sampleJson from '../../../data/moracia-sample.json';
 
 const integer = (max: number) => z.number().int().min(0).max(max);
@@ -6,15 +6,19 @@ const timestamp = z.iso.datetime({ offset: true });
 const region = z.literal('moracia');
 export const datasetSchema = z.looseObject({
   schema_version:z.literal('1.0'), is_sample:z.literal(true),
-  region:z.object({id:region, mode:z.literal('functional_demo')}),
-  config: z.object({
+  region:z.looseObject({id:region, mode:z.literal('functional_demo')}),
+  config: z.looseObject({
     litres_per_person_day:z.number().min(1).max(1000).multipleOf(.001),
     horizon_days:z.number().min(.25).max(30).multipleOf(.001),
     freshness_hours:z.number().min(1).max(168), replay_at:timestamp,
     allocation_mode:z.enum(['local_only','pooled_simulation']), transfer_assumption:z.boolean(),
   }),
-  zones:z.array(z.object({id:z.string().regex(/^Z[0-9A-Za-z_-]{1,30}$/),region_id:region,is_sample:z.literal(true),name:z.object({en:z.string().min(1).max(100),es:z.string().min(1).max(100)}),population:integer(1_000_000).nullable(),essential_reserve_l:integer(30_000_000_000),latitude:z.number().min(-90).max(90).nullable(),longitude:z.number().min(-180).max(180).nullable()})).min(1).max(50),
-  tanks:z.array(z.object({id:z.string().regex(/^T[0-9A-Za-z_-]{1,30}$/),region_id:region,is_sample:z.literal(true),zone_id:z.string(),capacity_l:integer(10_000_000).positive(),stock_l:integer(10_000_000).nullable(),measured_at:timestamp.nullable(),duplicate_of:z.string().nullable(),status:z.enum(['available_sample','unavailable_sample'])})).min(1).max(100),
+  zones:z.array(z.looseObject({id:z.string().regex(/^Z[0-9A-Za-z_-]{1,30}$/),region_id:region,is_sample:z.literal(true),name:z.object({en:z.string().min(1).max(100),es:z.string().min(1).max(100)}),population:integer(1_000_000).nullable(),essential_reserve_l:integer(30_000_000_000),latitude:z.number().min(-90).max(90).nullable(),longitude:z.number().min(-180).max(180).nullable()})).min(1).max(50),
+  tanks:z.array(z.looseObject({id:z.string().regex(/^T[0-9A-Za-z_-]{1,30}$/),region_id:region,is_sample:z.literal(true),zone_id:z.string(),capacity_l:integer(10_000_000).positive(),stock_l:integer(10_000_000).nullable(),measured_at:timestamp.nullable(),duplicate_of:z.string().nullable(),status:z.enum(['available_sample','unavailable_sample'])})).min(1).max(100),
+  deliveries:z.array(z.looseObject({id:z.string().regex(/^[D][0-9A-Za-z_-]{1,30}$/),region_id:region,zone_id:z.string(),tank_id:z.string(),litres:integer(1_000_000_000),status:z.enum(['planned','confirmed','cancelled'])})).optional(),
+  requests:z.array(z.looseObject({id:z.string().regex(/^[R][0-9A-Za-z_-]{1,30}$/),region_id:region,zone_id:z.string(),litres:integer(1_000_000_000),urgency:z.string(),status:z.string(),recipient:z.string().optional(),origin:z.string().optional()})).optional(),
+  campaigns:z.array(z.looseObject({id:z.string().regex(/^[F][0-9A-Za-z_-]{1,30}$/),region_id:region,zone_id:z.string(),goal_crc:integer(1_000_000_000),confirmed_support_crc:integer(1_000_000_000)})).optional(),
+  pledges:z.array(z.looseObject({id:z.string().regex(/^[P][0-9A-Za-z_-]{1,30}$/),region_id:region,campaign_id:z.string(),amount_crc:integer(1_000_000_000),status:z.string(),kind:z.string()})).optional(),
 }).superRefine((d,ctx)=>{
   const ids=new Set(d.zones.map(z=>z.id)), tanks=new Set(d.tanks.map(t=>t.id));
   const issue=(message:string)=>ctx.addIssue({code:'custom',message});

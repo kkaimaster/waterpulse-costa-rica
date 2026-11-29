@@ -46,8 +46,7 @@ export const researchRegionSchema = z.object({
   limits: localized,
 });
 
-export const researchDatasetSchema = z
-  .object({
+export const researchDatasetSchema = z  .object({
     schema_version: z.literal('1.0'),
     dataset_id: z.string().min(1),
     operational: z.literal(false),
