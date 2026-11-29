@@ -11,3 +11,6 @@ reference/
 review/
 *.log
 *.tsbuildinfo
+
+.playwright-mcp/
+test-results/
