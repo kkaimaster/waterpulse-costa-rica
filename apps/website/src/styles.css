@@ -1,0 +1,5 @@
+.hero { padding: 26px 22px; border-left: 6px solid var(--accent); }
+.hero h1 { font-size: 1.7rem; max-width: 22ch; }
+.grid-2 { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 800px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+main.page { max-width: 1000px; }
