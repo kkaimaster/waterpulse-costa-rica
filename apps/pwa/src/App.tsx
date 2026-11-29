@@ -1,3 +1,4 @@
+﻿import { useEffect, useState } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
 import { useApp } from './lib/store';
 import { Dashboard } from './pages/Dashboard';
@@ -26,6 +27,7 @@ export function App() {
       <a className="skip-link" href="#main">
         {t('app.skip')}
       </a>
+      <ServiceWorkerBanner />
       <div className="app-banner" role="note">
         {t('app.sampleBanner')}
       </div>
@@ -53,7 +55,7 @@ export function App() {
               aria-label={t('app.lang')}
             >
               <option value="en">English</option>
-              <option value="es">Español</option>
+              <option value="es">EspaÃ±ol</option>
             </select>
           </label>
           <label className="row" aria-label={t('app.theme')}>
@@ -64,7 +66,7 @@ export function App() {
             </select>
           </label>
           <span className="tag" aria-label={t('settings.revision')}>
-            {session ? `rev ${session.revision}` : 'rev —'}
+            {session ? `rev ${session.revision}` : 'rev â€”'}
           </span>
         </div>
         <nav className="mainnav" aria-label={t('app.name')}>
@@ -101,8 +103,8 @@ export function App() {
         <div>
           {lang === 'es' ? (
             <p>
-              Las capacidades, ubicaciones, cifras de población, costos y parámetros de distribución son configurables. Los valores
-              de ejemplo no representan asignaciones gubernamentales confirmadas. No se envían alertas gubernamentales ni pagos
+              Las capacidades, ubicaciones, cifras de poblaciÃ³n, costos y parÃ¡metros de distribuciÃ³n son configurables. Los valores
+              de ejemplo no representan asignaciones gubernamentales confirmadas. No se envÃ­an alertas gubernamentales ni pagos
               reales.
             </p>
           ) : (
@@ -112,10 +114,46 @@ export function App() {
             </p>
           )}
           <p>
-            {t('app.name')} · SDG 6.1 demo · sample replay clock fixed at the Moracia fixture time.
+            {t('app.name')} Â· SDG 6.1 demo Â· sample replay clock fixed at the Moracia fixture time.
           </p>
         </div>
       </footer>
     </>
+  );
+}
+
+function ServiceWorkerBanner() {
+  const [updateReady, setUpdateReady] = useState(false);
+  const [installed, setInstalled] = useState(false);
+
+  useEffect(() => {
+    if (!('serviceWorker' in navigator) || !import.meta.env.PROD) return;
+    navigator.serviceWorker
+      .register('/sw.js')
+      .then((registration) => {
+        registration.addEventListener('updatefound', () => {
+          const worker = registration.installing;
+          worker?.addEventListener('statechange', () => {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) setUpdateReady(true);
+          });
+        });
+        setInstalled(true);
+      })
+      .catch(() => setInstalled(false));
+  }, []);
+
+  if (!updateReady) return null;
+  return (
+    <div className="app-banner" role="status" style={{ background: 'var(--ok-bg)', borderBottom: '2px solid var(--ok)' }}>
+      A new version is available.{' '}
+      <button
+        onClick={() => {
+          navigator.serviceWorker.controller?.postMessage('SKIP_WAITING');
+          window.location.reload();
+        }}
+      >
+        Update now
+      </button>
+    </div>
   );
 }
