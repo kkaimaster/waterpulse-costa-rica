@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-29T14:17:36.490Z",
+  "project": "vukevfvgsjaofrqlrrsn",
+  "checks": [
+    {
+      "id": "anonymous-independent-sessions",
+      "result": "PASS"
+    },
+    {
+      "id": "T01-canonical-allocation",
+      "result": "PASS"
+    },
+    {
+      "id": "T25-idempotent-save",
+      "result": "PASS"
+    },
+    {
+      "id": "T07-fresh-client-exact-retrieval",
+      "result": "PASS"
+    },
+    {
+      "id": "T22-cross-owner-denied",
+      "result": "PASS"
+    },
+    {
+      "id": "T24-direct-write-denied",
+      "result": "PASS"
+    },
+    {
+      "id": "T23-unauthenticated-denied",
+      "result": "PASS"
+    },
+    {
+      "id": "owner-test-session-cleanup",
+      "result": "PASS"
+    }
+  ],
+  "saved_plan_id": "20faac81-c0c3-415b-ba33-800087f68bb1",
+  "result": "PASS"
+}

@@ -1,3 +1,5 @@
+> Current implementation record — 2026-11-29 (America/Toronto): Phone-sized controls and readable labels are implemented. No physical-device screen-reader or formal WCAG compliance claim is made. Automated accessibility scans and final small-screen verification are pending.
+
 # 04 | Accessibility checklist & report template
 
 **DRAFT — untested.** Target WCAG 2.2 AA where applicable; targeted checks are not a formal compliance certification. Both independently deployed surfaces must be included in the final report, in English and Spanish and light/dark mode.

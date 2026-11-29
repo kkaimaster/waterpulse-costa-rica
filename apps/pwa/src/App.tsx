@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
 import { useApp } from './lib/store';
 import { Dashboard } from './pages/Dashboard';
@@ -123,17 +123,22 @@ export function App() {
 }
 
 function ServiceWorkerBanner() {
+  const {lang}=useApp();
   const [updateReady, setUpdateReady] = useState(false);
+  const [waiting,setWaiting]=useState<ServiceWorker|null>(null);
 
   useEffect(() => {
     if (!('serviceWorker' in navigator) || !import.meta.env.PROD) return;
     navigator.serviceWorker
       .register('/sw.js')
       .then((registration) => {
+        if(registration.waiting){setWaiting(registration.waiting);setUpdateReady(true);}
+        const ready=()=>window.location.reload();
+        navigator.serviceWorker.addEventListener('controllerchange',ready,{once:true});
         registration.addEventListener('updatefound', () => {
           const worker = registration.installing;
           worker?.addEventListener('statechange', () => {
-            if (worker.state === 'installed' && navigator.serviceWorker.controller) setUpdateReady(true);
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) {setWaiting(registration.waiting??worker);setUpdateReady(true);}
           });
         });
       })
@@ -143,14 +148,13 @@ function ServiceWorkerBanner() {
   if (!updateReady) return null;
   return (
     <div className="app-banner" role="status" style={{ background: 'var(--ok-bg)', borderBottom: '2px solid var(--ok)' }}>
-      A new version is available.{' '}
+      {lang==='en'?'A new version is available.':'Hay una nueva versión disponible.'}{' '}
       <button
         onClick={() => {
-          navigator.serviceWorker.controller?.postMessage('SKIP_WAITING');
-          window.location.reload();
+          waiting?.postMessage('SKIP_WAITING');
         }}
       >
-        Update now
+        {lang==='en'?'Update now':'Actualizar ahora'}
       </button>
     </div>
   );

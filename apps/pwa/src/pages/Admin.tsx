@@ -1,49 +1,15 @@
-import { formatNumber, formatDateTime } from '@waterpulse/ui';
+import { formatNumber } from '@waterpulse/ui';
 import { useApp } from '../lib/store';
-import { Link } from 'react-router';
+import { useMutation } from '../lib/mutation';
 
-export function Admin() {
-  const { t, lang, session, backendMode } = useApp();
-  const tanks = session?.state.tanks ?? [];
-
-  return (
-    <section className="stack">
-      <h1>{t('admin.title')}</h1>
-      <p className="notice">{t('admin.title2')}</p>
-      <p className="notice warn">{t('admin.editingSoon')}</p>
-      <p className="row">
-        <Link className="btn" to="/allocation">
-          {t('nav.allocation')}
-        </Link>
-        {backendMode !== 'cloud' && <span className="right-note">{t('admin.needsCloud')}</span>}
-      </p>
-      <div className="surface">
-        <h2>{t('admin.tanks')}</h2>
-        <div className="table-scroll">
-          <table className="data">
-            <thead>
-              <tr>
-                <th scope="col">{t('admin.tankId')}</th>
-                <th scope="col">{t('admin.zone')}</th>
-                <th scope="col">{t('admin.capacity')}</th>
-                <th scope="col">{t('admin.stock')}</th>
-                <th scope="col">{t('admin.measured')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tanks.map((tank) => (
-                <tr key={tank.id}>
-                  <td>{tank.id}</td>
-                  <td>{tank.zone_id}</td>
-                  <td>{formatNumber(tank.capacity_l, lang)}</td>
-                  <td>{tank.stock_l === null ? t('common.unknown') : formatNumber(tank.stock_l, lang)}</td>
-                  <td>{formatDateTime(tank.measured_at, lang)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  );
+export function Admin(){
+ const {t,lang,session,backendMode,reloadSession}=useApp();const {run,busy,message}=useMutation();const label=(a:string,b:string)=>lang==='en'?a:b;
+ const disabled=busy||backendMode!=='cloud';
+ return <section className="stack"><h1>{t('admin.title')}</h1><p className="notice">{label('Simulated admin for your own fictional Moracia session. Unknown stays unknown. The replay clock is fixed; these are not live readings.','Administración simulada de su propia sesión ficticia de Moracia. Lo desconocido sigue desconocido. El reloj es fijo; no son lecturas en vivo.')}</p><button onClick={()=>void reloadSession()}>{label('Refresh session','Actualizar sesión')}</button>{message&&<p className="notice" role="status">{message}</p>}
+ {session?.state.tanks.map(tank=><article className="surface stack" key={tank.id}><h2>{tank.id} · {tank.zone_id}</h2><p>{label('Known stock','Existencia conocida')}: {formatNumber(tank.stock_l,lang,'L')}</p>
+ <form className="row" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const stock=String(f.get('stock')).trim(),time=String(f.get('measured')).trim();void run('record_stock',{p_tank_id:tank.id,p_stock:stock===''?null:Number(stock),p_measured_at:time===''?null:time},'stock');}}><label>{label('Stock L (blank = unknown)','Existencia L (vacío = desconocido)')} <input name="stock" type="number" min="0" max={tank.capacity_l} step="1" defaultValue={tank.stock_l??''}/></label><label>{label('Observed at (ISO UTC; blank = unknown)','Fecha observada (ISO UTC; vacío = desconocido)')} <input name="measured" type="text" defaultValue={tank.measured_at??''}/></label><button disabled={disabled}>{label('Record sample stock','Registrar existencia de ejemplo')}</button></form>
+ <form className="row" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void run('update_tank',{p_tank_id:tank.id,p_capacity:Number(f.get('capacity')),p_status:String(f.get('status'))},'tank');}}><label>{label('Tank capacity L','Capacidad L')} <input required name="capacity" type="number" min="1" max="10000000" step="1" defaultValue={tank.capacity_l}/></label><label>{label('Sample availability','Disponibilidad de ejemplo')} <select name="status" defaultValue={tank.status}><option value="available_sample">{label('Available sample','Ejemplo disponible')}</option><option value="unavailable_sample">{label('Unavailable sample','Ejemplo no disponible')}</option></select></label><button disabled={disabled}>{label('Update tank','Actualizar tanque')}</button></form></article>)}
+ <h2>{label('Zone demand configuration','Configuración de demanda por zona')}</h2>{session?.state.zones.map(z=><form className="surface row" key={z.id} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void run('update_zone',{p_zone_id:z.id,p_population:Number(f.get('population')),p_reserve:Number(f.get('reserve'))},'zone');}}><strong>{z.id} · {z.name[lang]}</strong><label>{label('Population (sample)','Población (ejemplo)')} <input required name="population" type="number" min="0" max="1000000" step="1" defaultValue={z.population??''}/></label><label>{label('Essential reserve L (within demand)','Reserva esencial L (dentro de demanda)')} <input required name="reserve" type="number" min="0" max="30000000000" step="1" defaultValue={z.essential_reserve_l}/></label><button disabled={disabled}>{label('Update zone','Actualizar zona')}</button></form>)}
+ <p className="notice">{label('Zone/tank creation, removal and duplicate resolution remain unavailable. Use the supplied five-zone sample; do not enter real operational data.','La creación, eliminación y resolución de duplicados de zonas/tanques no están disponibles. Use las cinco zonas de ejemplo; no ingrese datos operativos reales.')}</p>
+ </section>;
 }

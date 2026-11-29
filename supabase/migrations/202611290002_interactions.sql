@@ -17,11 +17,9 @@ begin
   select * into s from public.demo_sessions where id=p_session and owner_uid=auth.uid() and expires_at>now() for update;
   if not found then raise exception 'SESSION_UNAVAILABLE'; end if;
   if s.revision<>p_revision then raise exception 'REVISION_CONFLICT'; end if;
-  if p_stock is null or p_measured_at is null then raise exception 'UNKNOWN_NOT_WRITEABLE'; end if;
-  if p_stock<0 or p_stock>10000000 then raise exception 'INVALID_STOCK'; end if;
+  if p_stock is not null and (p_stock<0 or p_stock>10000000) then raise exception 'INVALID_STOCK'; end if;
   tanks:=s.state->'tanks';
-  select (jsonb_array_length(tanks)) into idx;
-  for idx in select generate_subscripts(tanks,1) loop
+  for idx in 0..jsonb_array_length(tanks)-1 loop
     if tanks->idx->>'id' = p_tank_id then
       target:=tanks->idx;
       exit;
@@ -32,7 +30,6 @@ begin
   if p_stock>capacity then raise exception 'CAPACITY'; end if;
   if p_measured_at>(s.state->'config'->>'replay_at')::timestamptz then raise exception 'FUTURE'; end if;
   s.state:=jsonb_set(s.state,'{tanks}',(select jsonb_agg(case when value->>'id'=p_tank_id then value||jsonb_build_object('stock_l',to_jsonb(p_stock),'measured_at',to_char(p_measured_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"')) else value end) from jsonb_array_elements(s.state->'tanks')));
-  perform waterpulse_private.calculate(s.state);
   update public.demo_sessions set state=s.state, revision=revision+1 where id=s.id returning * into s;
   insert into public.audit_events(event_type) values('record_stock');
   return s;
@@ -63,7 +60,8 @@ begin
   if not found then raise exception 'SESSION_UNAVAILABLE'; end if;
   if s.revision<>p_revision then raise exception 'REVISION_CONFLICT'; end if;
   if p_capacity is null or p_capacity<1 or p_capacity>10000000 then raise exception 'INVALID_CAPACITY'; end if;
-  if p_status not in ('available_sample','unavailable_sample') then raise exception 'INVALID_STATUS'; end if;
+  if p_status is null or p_status not in ('available_sample','unavailable_sample') then raise exception 'INVALID_STATUS'; end if;
+  if not exists(select 1 from jsonb_array_elements(s.state->'tanks') t where t.value->>'id'=p_tank_id) then raise exception 'TANK_NOT_FOUND'; end if;
   if exists (select 1 from jsonb_array_elements(s.state->'tanks') t
              where t.value->>'id'=p_tank_id
                and jsonb_typeof(t.value->'stock_l')='number'
@@ -72,10 +70,9 @@ begin
   end if;
   s.state:=jsonb_set(s.state,'{tanks}',(
     select jsonb_agg(case
-      when value->>'id'=p_tank_id then value||jsonb_build_object('capacity_l',to_jsonb(p_capacity))
+      when value->>'id'=p_tank_id then value||jsonb_build_object('capacity_l',to_jsonb(p_capacity),'status',p_status)
       else value end)
     from jsonb_array_elements(s.state->'tanks')));
-  perform waterpulse_private.calculate(s.state);
   update public.demo_sessions set state=s.state, revision=revision+1 where id=s.id returning * into s;
   insert into public.audit_events(event_type) values('update_tank');
   return s;

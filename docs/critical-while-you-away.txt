@@ -1,172 +1,29 @@
-WHILE YOU WERE AWAY — STATUS, PREVIEW LINKS AND EXACT UNBLOCK STEPS
-Generated: 2026-11-29 (America/Toronto). Agent: Voyager/Codex. All statements below are
-actual observations from this machine, not plans.
+CURRENT HANDOVER — 2026-11-29 (America/Toronto)
+Branch: feature/wp03-scaffold. This supersedes all earlier tunnel and database-blocker notes.
 
-===========================================================================
-1) PREVIEW LINKS (LIVE NOW)
-===========================================================================
-Public website:  https://pumps-candle-racks-approve.trycloudflare.com
-Mobile app PWA:  https://convertible-coordinator-walk-yukon.trycloudflare.com
+Supabase: verified session pooler aws-2-us-east-1.pooler.supabase.com:5432.
+Private credentials: ignored .local/supabase-db.env. TLS CA: .local/supabase-ca.crt.
+Migrations 0001–0005 applied transactionally; checksums recorded in waterpulse_migrations.history.
+Cloud persistence, retries and owner isolation pass. CAPTCHA rejects tokenless signup.
+Turnstile public key is in ignored .env; private secret stays in Supabase/ignored .local only.
 
-- Both are served from the REAL production builds (npm run build:app / build:site)
-  through Cloudflare quick tunnels from this machine. They are public HTTPS links.
-- The website links to the app and the app links back to the website (cross links baked in).
-- Quick tunnels are TEMPORARY: they stay alive while the two cloudflared processes and
-  the two "vite preview" servers keep running on this machine. If the machine sleeps or
-  reboots, the links die and NEW ones appear on restart (commands in section 5).
-- Everything works WITHOUT those tunnels too: run "npm run dev:app" / "npm run dev:site".
+Pages projects: waterpulse-cr-app and waterpulse-cr-site in KKs Account.
+Production branch: feature/wp03-scaffold. Direct-upload workflow; not automatically Git-connected.
+Cross-links use permanent pages.dev hostnames. Deployment evidence must be checked separately.
+Temporary quick tunnels are not independent hosting and do not count as production evidence.
 
-What you can do on the phone RIGHT NOW (physical-device test): open the PWA link,
-you get the sample dashboard (12,000 L known stock, 22,500 L demand, 110,000 L capacity),
-go to Allocate -> Preview allocation (pooled oracle 3,200/2,400/2,000/2,000/2,400),
-Save plan -> the exact plan is stored (currently in the LOCAL PREVIEW storage, see 2)
-and can be re-opened from Plans after reload. English/Spanish and light/dark work.
+Commands:
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run build:app
+npm run build:site
+node scripts/migrate.mjs
+npm run test:e2e
 
-===========================================================================
-2) WHY THE APP RUNS IN "LOCAL SAMPLE PREVIEW" MODE (IMPORTANT, HONEST)
-===========================================================================
-The app tries the real Supabase backend first. It cannot become a real session because:
-
-a) Anonymous sign-ins are DISABLED on the Supabase project. Verified: the auth endpoint
-   returns 422 for anonymous signup (auth/v1/settings shows "anonymous_users": false).
-   The app then shows a red banner "LOCAL SAMPLE PREVIEW - the database is not
-   reachable ... nothing is cloud-saved" instead of faking success.
-b) The publishable key itself is VALID (PostgREST answered "table not found in schema
-   cache", proving the key+project work). Once tables exist and anonymous is on,
-   the same app switches to cloud mode with zero code changes.
-c) The repository's vite-plugin-pwa@2.0.0 pin was restored (an earlier uncommitted
-   downgrade to ^1.1.0 broke installs; reverted, lockfile re-synced, npm ci green).
-d) I could NOT connect to the Postgres DB directly from this machine:
-   - pooler aws-0/aws-1 us-east-1 says "tenant/user postgres.vukevfvgsjaofrqlrrsn not
-     found" on both generations of the pooler, any username variant;
-   - db.vukevfvgsjaofrqlrrsn.supabase.co is IPv6-only and this machine has no IPv6 route;
-   - you gave "db-connection-string: dbwaterpulse-costa-rica" which is not a full URI
-     (it may be the database password). I never found the matching pooler tenant, so
-     migrations could NOT be applied remotely yet.
-e) The Management API does not accept the sb_secret_ key (that needs a personal access
-   token), so I cannot enable anonymous sign-ins or CAPTCHA remotely myself.
-
-=> Net effect: correct, oracle-verified allocation + fully working labelled preview of
-the whole core task, but plan snapshots are stored in the BROWSER (clearly labelled
-"(local preview)") until the backend is enabled. No fake success claims anywhere.
-
-===========================================================================
-3) WHAT IS ACTUALLY DONE (all committed on branch feature/wp03-scaffold)
-===========================================================================
-- WP03 workspace/tooling: npm workspaces, strict TS, ESLint, Vitest unit tests
-  (21 passed), Playwright E2E (5 passed), GitHub Actions CI (lint/typecheck/test/builds/
-  secret scan), Node 24.19.0 pinned, reproducible lockfile (npm ci verified).
-- WP04 data contracts: research-regions + sources + oracle + migration-fixture parity
-  tests. Found and FIXED a real defect: the committed migration had double-encoded
-  UTF-8 ("simulaciÃ³n", "GalÃ¡n") in the embedded fixture - it would have seeded
-  corrupted bilingual text. Also added summarize() to the domain (known-vs-unknown
-  partial views) and loose-schema typing of the full fixture state.
-- WP05 allocation core: pooled/local modes, stable largest-remainder rounding, reserve
-  priority, unknown/stale/future/duplicate blockers, conservation invariants - 12 tests
-  green against the supplied oracle (AC03 numbers exactly).
-- WP06/WP07/WP09 SQL: migration 0001 (sessions/plans/RLS/transactions/start_demo/
-  save_plan/update_config/delete_demo + PL/pgSQL canonical allocation with bigint math)
-  plus new migration 0002 (preview_plan, record_stock, update_zone, update_tank,
-  realtime publication). NOT YET APPLIED to the cloud DB (see 4).
-- DB security tests written (tests/db-security.test.ts): they auto-run once
-  SUPABASE_DB_URL + SUPABASE_MIGRATIONS_APPLIED=1 are set.
-- WP10-14 app surfaces: PWA (dashboard, allocation with mandatory transfer-assumption
-  checkbox, draft persistence, idempotent save + retry, saved plans list/detail,
-  admin read-only tanks view, requests/funding read-only sample records, research
-  library, settings with reset/delete) and the public website (home, research with 9
-  read-only profiles + Unknown rendering, evidence & ethics page). English default +
-  complete Spanish, light/dark themes, sample banners everywhere, offline banner.
-- WP16 tests: E2E core save/retrieve (reload -> same numbers, 53.33% fulfilment),
-  language/theme persistence, research flows - all green in the labelled preview mode.
-- WP22/23: nine research-only profiles on both surfaces, no map pins (locality list
-  fallback by design), source statuses visible.
-- WP24 PWA: real generated icons, manifest.webmanifest, hand-written service worker
-  (app-shell + public assets only, never caches Supabase auth/data), update banner.
-- Security headers (_headers) for both surfaces with CSP pinned to your Supabase
-  project; CI secret scan; .env/.local/reference/review are gitignored and NOT
-  committed (verified by git ls-files).
-
-===========================================================================
-4) TO UNBLOCK THE REAL DATABASE PATH (5 minutes in the Supabase dashboard)
-===========================================================================
-Step 1 - Copy the real connection string:
-  Supabase dashboard -> your project -> "Connect" button -> "Connection string"
-  -> ORACLE/Postgres URI. It looks like:
-  postgresql://postgres.vukevfvgsjaofrqlrrsn:<DB-PASSWORD>@aws-1-us-east-1.pooler.supabase.co:5432/postgres
-  (Session pooler port 5432 is best for migrations.)
-  Do NOT paste it in chat: put it in the file  .local\supabase-db.env  as:
-  SUPABASE_DB_URL=postgresql://...
-  (or tell me the region/pooler host and the DB password through a local file).
-  Note: "dbwaterpulse-costa-rica" was treated as a possible DB password but the
-  pooler denied the tenant before password check, so I could not confirm it.
-Step 2 - Enable anonymous sign-ins:
-  Dashboard -> Authentication -> Sign In / Providers -> "Anonymous users" -> Enable.
-  (This is the switch the app needs; no code change required.)
-Step 3 (optional but P0 for AC02) - CAPTCHA/Turnstile:
-  Cloudflare dashboard -> Turnstile -> add widget for the PWA domain -> give me the
-  Site Key (public) in .env (VITE_TURNSTILE_SITE_KEY) and set the Turnstile secret
-  inside Supabase Auth captcha settings in the dashboard. If you prefer, skip and I
-  record "captcha not enforced" honestly as the current status.
-Step 4 - Tell me to continue (or run yourself):
-    npm ci
-    $env:SUPABASE_DB_URL = (content of .local\supabase-db.env)
-    npx supabase db push   (apply supabase\migrations\0001 then 0002)
-    $env:SUPABASE_MIGRATIONS_APPLIED = "1"; npm test
-    npm run test:e2e    (now verifies the real cloud save/retrieve + isolation)
-  The app will automatically switch to the real backend (banner disappears) because
-  the same VITE_SUPABASE_URL + publishable key are already configured.
-
-===========================================================================
-5) TO REDepLOY TUNNEL PREVIEWS AFTER A RESTART (optional)
-===========================================================================
-  cd C:\Users\USER\Downloads\waterpulse-costa-rica
-  npm run build:app;  npm run build:site
-  Start-Process cmd "/c npm run preview:app" ; Start-Process cmd "/c npm run preview:site"
-  .local\cloudflared.exe tunnel --url http://127.0.0.1:4173 --logfile .local\tunnel-pwa.log
-  .local\cloudflared.exe tunnel --url http://127.0.0.1:4174 --logfile .local\tunnel-site.log
-  then open .local\tunnel-*.log and copy the new trycloudflare.com URLs, and rebuild
-  with the new URLs in .env (VITE_APP_URL / VITE_SITE_URL).
-
-===========================================================================
-6) GITHUB STATE (COMPLETED WHILE YOU WERE AWAY)
-===========================================================================
-- Branch feature/wp03-scaffold WAS PUSHED successfully to
-  https://github.com/kkaimaster/waterpulse-costa-rica (16 commits, all small,
-  no .env/reference/review ever committed).
-- GitHub Actions CI (.github/workflows/ci.yml) runs on every push: npm ci, lint,
-  typecheck, unit tests, both production builds, tracked-file secret scan.
-  CI run #1 on commit ce1a28d COMPLETED SUCCESSFULLY (verified on the GitHub
-  Actions page, 2026-11-29).
-- Open/merge this PR to get everything into main (or push main directly):
-  https://github.com/kkaimaster/waterpulse-costa-rica/pull/new/feature/wp03-scaffold
-- Production Cloudflare Pages deploy still needs your interactive login:
-    npx wrangler login
-    npx wrangler pages project create waterpulse-cr-app
-    npx wrangler pages project create waterpulse-cr-site
-    npx wrangler pages deploy apps/pwa/dist     --project-name waterpulse-cr-app
-    npx wrangler pages deploy apps/website/dist --project-name waterpulse-cr-site
-  then rebuild both dists with the final VITE_APP_URL/VITE_SITE_URL pointing at
-  the Pages URLs and set the Supabase Auth "Site URL" to the app URL.
-  (_redirects/_headers are already in both build outputs; quick-tunnel previews
-  above remain live in the meantime.)
-
-===========================================================================
-7) SECURITY CLEANUP YOU SHOULD DO (2 minutes)
-===========================================================================
-- The Supabase SECRET key was pasted into the chat. It is NOT committed anywhere
-  (verified by CI secret scan + .gitignore) but it should be ROTATED:
-  Dashboard -> Settings -> API keys -> rotate secret key.
-- The publishable key is safe to keep public (that is its design).
-- Recommendation: keep .local\admin.env deleted (I removed it) and never paste
-  private keys in chat again; put them in .local\*.env files only.
-
-===========================================================================
-8) STILL OPEN (honest list)
-===========================================================================
-- Remote migration apply + two-session isolation tests (T22-T24) + phone cloud test.
-- Formal axe-core accessibility pass (structure/labels/contrast tokens are in place,
-  A11y automated run pending).
-- WP17-21 interactive flows (admin edits UI, request lifecycle, delivery confirmation,
-  funding calculator) - SQL ready (migration 0002), client wiring next.
-- README/drafts/tracker reconciliation is in progress in this same session (see git log).
-- Final release tag/URLs/submission remain owner actions (WP30/WP32-34).
+Never put a database password or private key in chat or public build variables.
+Rotate any credential previously disclosed in chat through the secure dashboard.
+Remaining owner evidence: physical iPhone cloud save/retrieve and screen-reader testing.
+Midpoint not filed; preliminary assessment reported by owner. Full dossier revision deferred.
+Owner performs final event submission. No release tag or final readiness is claimed.

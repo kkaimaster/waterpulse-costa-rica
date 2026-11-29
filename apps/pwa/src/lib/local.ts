@@ -120,6 +120,10 @@ export class LocalPreviewBackend implements Backend {
     return { ok: true, plan: { ...record, local: true } };
   }
 
+  async preview(): Promise<Allocation> { return allocate(this.ensure().state); }
+  async action(): Promise<SessionData> { throw new Error('CLOUD_REQUIRED'); }
+  async edit(): Promise<SessionData> { throw new Error('CLOUD_REQUIRED'); }
+
   async listPlans(): Promise<SavedPlan[]> {
     return readPlans().map((p) => ({ ...p, local: true }));
   }

@@ -8,8 +8,6 @@ const RATE_MAX = 1000;
 const DAYS_MIN = 0.25;
 const DAYS_MAX = 30;
 
-const DRAFT_KEY = 'wp.draft';
-
 type Draft = {
   mode: 'local_only' | 'pooled_simulation';
   transfer: boolean;
@@ -20,16 +18,18 @@ type Draft = {
 };
 
 export function Allocation() {
-  const { t, lang, session, applyConfig, savePlan, preview, backendMode, busy, setError } = useApp();
+  const { t, lang, session, applyConfig, savePlan, preview, backendMode, backend, busy, setError } = useApp();
+  const DRAFT_KEY = `wp.draft.${session?.id ?? 'none'}`;
   const navigate = useNavigate();
 
   const [mode, setMode] = useState<'local_only' | 'pooled_simulation'>(session?.state.config.allocation_mode ?? 'pooled_simulation');
-  const [transfer, setTransfer] = useState<boolean>(session?.state.config.transfer_assumption ?? true);
+  const [transfer, setTransfer] = useState<boolean>(false);
   const [rate, setRate] = useState(String(session?.state.config.litres_per_person_day ?? 15));
   const [days, setDays] = useState(String(session?.state.config.horizon_days ?? 1));
   const [formError, setFormError] = useState<string | null>(null);
   const [previewResult, setPreviewResult] = useState<ReturnType<typeof preview> | null>(null);
   const [saving, setSaving] = useState(false);
+  const [previewRevision, setPreviewRevision] = useState<number | null>(null);
   const [saveMessage, setSaveMessage] = useState<{ tone: 'ok' | 'warn' | 'error'; text: string } | null>(null);
   const [saveKey, setSaveKey] = useState<string>(crypto.randomUUID());
 
@@ -62,6 +62,8 @@ export function Allocation() {
 
   const persistDraft = (next: Partial<Draft>) => {
     if (!session) return;
+    setPreviewResult(null);
+    setPreviewRevision(null);
     const draft: Draft = { mode, transfer, rate, days, revision: session.revision, saveKey, ...next };
     localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
   };
@@ -97,6 +99,7 @@ export function Allocation() {
       });
       setSaveMessage({ tone: 'ok', text: t('alloc.applied').replace('{n}', String(fresh.revision)) });
       persistDraft({ revision: fresh.revision });
+      return fresh;
     } catch (e) {
       const message = String((e as Error).message || e);
       if (/REVISION_CONFLICT/i.test(message)) setFormError(t('alloc.conflict'));
@@ -108,21 +111,31 @@ export function Allocation() {
   };
 
   const runPreview = async () => {
-    if (configDirty) {
-      await apply();
-    }
-    setPreviewResult(preview());
+    if (mode === 'pooled_simulation' && !transfer) { setFormError(t('alloc.assume')); return; }
+    setSaving(true);
+    try {
+      const current = configDirty ? await apply() : session;
+      if (!current || !backend) return;
+      const allocation = await backend.preview();
+      setPreviewResult({ok:true,allocation});
+      setPreviewRevision(current.revision);
+      const key = configDirty ? crypto.randomUUID() : saveKey;
+      setSaveKey(key);
+      localStorage.setItem(DRAFT_KEY,JSON.stringify({mode,transfer,rate,days,revision:current.revision,saveKey:key}));
+    } catch {
+      setPreviewResult({ok:false,blockers:['VALIDATION_OR_CONNECTION']});
+    } finally {setSaving(false);}
   };
 
   const save = async () => {
-    if (!session) return;
+    if (!session || configDirty || previewRevision !== session.revision || (mode === 'pooled_simulation' && !transfer)) return;
     if (previewResult === null) setPreviewResult(preview());
     const previewNow = previewResult ?? preview();
     if (!previewNow.ok) return;
     setSaving(true);
     setSaveMessage(null);
     try {
-      const outcome = await savePlan(saveKey, session.revision);
+      const outcome = await savePlan(saveKey, previewRevision);
       if (outcome.ok) {
         localStorage.removeItem(DRAFT_KEY);
         setSaveMessage({
@@ -140,6 +153,9 @@ export function Allocation() {
         else setSaveMessage({ tone: 'error', text: `${t('error.generic')} (${outcome.error})` });
         if (outcome.retryable) persistDraft({});
       }
+    } catch {
+      persistDraft({});
+      setSaveMessage({tone:'error',text:t('alloc.network')});
     } finally {
       setSaving(false);
     }
@@ -251,7 +267,7 @@ export function Allocation() {
       )}
 
       <div className="row">
-        <button onClick={() => void runPreview()}>{t('alloc.preview')}</button>
+        <button disabled={saving} onClick={() => void runPreview()}>{t('alloc.preview')}</button>
         <span className="right-note">{t('alloc.previewHint')}</span>
       </div>
 
@@ -324,11 +340,11 @@ export function Allocation() {
             {formatDateTime(previewResult.allocation.replay_at, lang)}
           </p>
           <div className="row">
-            <button className="primary" onClick={() => void save()} disabled={saving}>
+            <button className="primary" onClick={() => void save()} disabled={saving || configDirty || previewRevision !== session.revision}>
               {saving ? t('alloc.saving') : t('alloc.save')}
             </button>
             {saveMessage?.tone === 'warn' && (
-              <button onClick={() => void save()} disabled={saving}>
+              <button onClick={() => void save()} disabled={saving || configDirty || previewRevision !== session.revision}>
                 {t('alloc.retry').split('.')[0] || t('alloc.retry')}
               </button>
             )}

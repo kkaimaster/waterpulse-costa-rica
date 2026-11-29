@@ -1,3 +1,5 @@
+> Current implementation record — 2026-11-29 (America/Toronto): Observed: lint and typecheck pass; both production builds pass. Twenty-eight tests pass with a live database, including rollback-only save/retrieve, retry, cross-owner access, input blocks and simulated delivery/funding checks. Four cloud API isolation/persistence gates and browser reload passed before CAPTCHA activation; tokenless signup is now rejected. See evidence/cloud-smoke.json and evidence/verification.md. Existing Pending cells remain unverified unless this record explicitly covers them.
+
 # 03 | Test cases, expected results & evidence log
 
 **DRAFT — tests have not run.** Every observed result, run date, environment, commit and evidence link is PENDING until execution. An expected number is a specification, not a measured outcome. Test with a dedicated fictional session; reset between independent cases.

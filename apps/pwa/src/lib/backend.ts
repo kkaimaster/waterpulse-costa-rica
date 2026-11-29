@@ -54,6 +54,10 @@ export interface Backend {
   getSession(): Promise<SessionData>;
   refresh(): Promise<SessionData>;
   updateConfig(patch: ConfigPatch): Promise<SessionData>;
+  preview(): Promise<Allocation>;
+  action(action: string, payload: Record<string, unknown>, key: string): Promise<SessionData>;
+  edit(kind: 'stock' | 'zone' | 'tank', payload: Record<string, unknown>): Promise<SessionData>;
+  subscribe?(refresh: () => void): () => void;
   save(idempotencyKey: string, expectedRevision: number): Promise<SaveOutcome>;
   listPlans(): Promise<SavedPlan[]>;
   getPlan(id: string): Promise<SavedPlan | null>;

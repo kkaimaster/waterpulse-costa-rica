@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient, type PostgrestError } from '@supabase/supabase-js';
-import type { Allocation } from '@waterpulse/domain';
+import { datasetSchema, type Allocation } from '@waterpulse/domain';
 import type { Backend, ConfigPatch, SaveOutcome, SavedPlan, SaveError, SessionData } from './backend';
 
 type SessionRow = { id: string; revision: number; state: unknown; expires_at?: string };
@@ -26,13 +26,16 @@ export class CloudBackend implements Backend {
   constructor(url: string, key: string) {
     this.client = createClient(url, key, {
       auth: { persistSession: true, autoRefreshToken: true, storageKey: 'wp.auth', flowType: 'implicit' },
+      global: { fetch: (url, options) => fetch(url, { ...options, signal: options?.signal ?? AbortSignal.timeout(15000) }) },
     });
   }
 
-  async ensureAuth(): Promise<void> {
+  async hasAuth(): Promise<boolean> { return !!(await this.client.auth.getSession()).data.session; }
+
+  async ensureAuth(captchaToken?: string): Promise<void> {
     const { data } = await this.client.auth.getSession();
     if (data.session) return;
-    const { error } = await this.client.auth.signInAnonymously();
+    const { error } = await this.client.auth.signInAnonymously({ options: { captchaToken } });
     if (error) {
       if (/anonymous/i.test(error.message)) throw new Error('ANONYMOUS_DISABLED');
       throw new Error(error.message);
@@ -43,7 +46,7 @@ export class CloudBackend implements Backend {
     return {
       id: row.id ?? fallbackId ?? 'unknown',
       revision: row.revision ?? 1,
-      state: row.state as SessionData['state'],
+      state: datasetSchema.parse(row.state),
     };
   }
 
@@ -117,6 +120,38 @@ export class CloudBackend implements Backend {
     };
   }
 
+  async preview(): Promise<Allocation> {
+    const current = this.session ?? await this.getSession();
+    const { data, error } = await this.client.rpc('preview_plan', { p_session: current.id });
+    if (error) throw new Error(mapError(error).error);
+    return data as Allocation;
+  }
+
+  async action(action: string, payload: Record<string, unknown>, key: string): Promise<SessionData> {
+    const current = this.session ?? await this.getSession();
+    const { data, error } = await this.client.rpc('simulate_action', { p_session: current.id, p_revision: current.revision, p_key: key, p_action: action, p_payload: payload });
+    if (error) throw new Error(error.message);
+    this.session = this.rowToSession(data as SessionRow);
+    return this.session;
+  }
+
+  async edit(kind: 'stock' | 'zone' | 'tank', payload: Record<string, unknown>): Promise<SessionData> {
+    const current = this.session ?? await this.getSession();
+    const names = { stock: 'record_stock', zone: 'update_zone', tank: 'update_tank' };
+    const { data, error } = await this.client.rpc(names[kind], { p_session: current.id, p_revision: current.revision, ...payload });
+    if (error) throw new Error(error.message);
+    this.session = this.rowToSession(data as SessionRow);
+    return this.session;
+  }
+
+  subscribe(refresh: () => void): () => void {
+    if (!this.session) return () => {};
+    const channel = this.client.channel(`session:${this.session.id}`).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'demo_sessions', filter: `id=eq.${this.session.id}` }, refresh).subscribe(status => { if(status==='SUBSCRIBED') refresh(); });
+    const onOnline = () => refresh();
+    window.addEventListener('online', onOnline);
+    return () => { window.removeEventListener('online', onOnline); void this.client.removeChannel(channel); };
+  }
+
   async listPlans(): Promise<SavedPlan[]> {
     await this.ensureAuth();
     const { data, error } = await this.client
@@ -124,7 +159,7 @@ export class CloudBackend implements Backend {
       .select('id,created_at,input_revision,result')
       .order('created_at', { ascending: false })
       .limit(100);
-    if (error) return [];
+    if (error) throw new Error(mapError(error).error);
     return (data as unknown as PlanRow[]).map((row) => ({
       id: row.id,
       created_at: row.created_at,
@@ -155,6 +190,7 @@ export class CloudBackend implements Backend {
     const { error } = await this.client.rpc('delete_demo', { p_session: current.id });
     if (error) throw new Error(mapError(error).error);
     this.session = null;
+    Object.keys(localStorage).filter(key => key.startsWith('wp.draft')).forEach(key => localStorage.removeItem(key));
     return this.getSession();
   }
 
@@ -163,5 +199,7 @@ export class CloudBackend implements Backend {
     const { error } = await this.client.rpc('delete_demo', { p_session: current.id });
     if (error) throw new Error(mapError(error).error);
     this.session = null;
+    Object.keys(localStorage).filter(key => key.startsWith('wp.draft')).forEach(key => localStorage.removeItem(key));
+    await this.client.auth.signOut({ scope: 'local' });
   }
 }

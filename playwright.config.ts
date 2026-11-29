@@ -8,11 +8,11 @@ export default defineConfig({
   reporter: [['list'], ['json', { outputFile: 'evidence/e2e-report.json' }]],
   use: {
     headless: true,
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: process.env.PWA_TEST_URL ?? 'http://127.0.0.1:4173',
     locale: 'en-CA',
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium', channel: 'msedge' } }],
-  webServer: [
+  webServer: process.env.PWA_TEST_URL ? undefined : [
     {
       command: 'npm run preview:app',
       url: 'http://127.0.0.1:4173',
