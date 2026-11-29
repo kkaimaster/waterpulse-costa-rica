@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "moracia-demo-v1",
+  "is_sample": true,
+  "notice": {
+    "en": "Fictional records; not actual tank sites or government allocations. Replay clock is fixed for demonstration.",
+    "es": "Registros ficticios; no son ubicaciones reales de tanques ni asignaciones del Gobierno. Reloj de simulación fijo."
+  },
+  "region": {
+    "id": "moracia",
+    "name": "Moracia",
+    "mode": "functional_demo",
+    "locality": "San Antonio, Nicoya, Guanacaste, Costa Rica",
+    "timezone": "America/Costa_Rica",
+    "country_code": "CR"
+  },
+  "config": {
+    "litres_per_person_day": 15,
+    "horizon_days": 1,
+    "freshness_hours": 24,
+    "replay_at": "2026-11-28T16:00:00Z",
+    "allocation_mode": "pooled_simulation",
+    "transfer_assumption": true,
+    "critical_hours": 24,
+    "fx_crc_per_usd": "444.225",
+    "fx_date": null,
+    "fx_status": "illustrative_undated",
+    "installed_cost_crc": 4500000,
+    "estimated_tank_purchase_crc": 2153581,
+    "allow_real_payments": false,
+    "allow_external_alerts": false
+  },
+  "zones": [
+    {
+      "id": "Z01",
+      "region_id": "moracia",
+      "name": {
+        "en": "Central Moracia",
+        "es": "Moracia central"
+      },
+      "population": 400,
+      "priority": 0,
+      "essential_reserve_l": 0,
+      "latitude": null,
+      "longitude": null,
+      "is_sample": true
+    },
+    {
+      "id": "Z02",
+      "region_id": "moracia",
+      "name": {
+        "en": "Northern Moracia",
+        "es": "Moracia norte"
+      },
+      "population": 300,
+      "priority": 0,
+      "essential_reserve_l": 0,
+      "latitude": null,
+      "longitude": null,
+      "is_sample": true
+    },
+    {
+      "id": "Z03",
+      "region_id": "moracia",
+      "name": {
+        "en": "Southern Moracia",
+        "es": "Moracia sur"
+      },
+      "population": 250,
+      "priority": 0,
+      "essential_reserve_l": 0,
+      "latitude": null,
+      "longitude": null,
+      "is_sample": true
+    },
+    {
+      "id": "Z04",
+      "region_id": "moracia",
+      "name": {
+        "en": "Western Moracia",
+        "es": "Moracia oeste"
+      },
+      "population": 250,
+      "priority": 0,
+      "essential_reserve_l": 0,
+      "latitude": null,
+      "longitude": null,
+      "is_sample": true
+    },
+    {
+      "id": "Z05",
+      "region_id": "moracia",
+      "name": {
+        "en": "Monte Galán",
+        "es": "Monte Galán"
+      },
+      "population": 300,
+      "priority": 0,
+      "essential_reserve_l": 0,
+      "latitude": null,
+      "longitude": null,
+      "is_sample": true
+    }
+  ],
+  "tanks": [
+    {
+      "id": "T01",
+      "region_id": "moracia",
+      "zone_id": "Z01",
+      "capacity_l": 22000,
+      "stock_l": 1500,
+      "measured_at": "2026-11-28T16:00:00Z",
+      "duplicate_of": null,
+      "status": "available_sample",
+      "is_sample": true
+    },
+    {
+      "id": "T02",
+      "region_id": "moracia",
+      "zone_id": "Z02",
+      "capacity_l": 22000,
+      "stock_l": 3000,
+      "measured_at": "2026-11-28T16:00:00Z",
+      "duplicate_of": null,
+      "status": "available_sample",
+      "is_sample": true
+    },
+    {
+      "id": "T03",
+      "region_id": "moracia",
+      "zone_id": "Z03",
+      "capacity_l": 22000,
+      "stock_l": 2500,
+      "measured_at": "2026-11-28T16:00:00Z",
+      "duplicate_of": null,
+      "status": "available_sample",
+      "is_sample": true
+    },
+    {
+      "id": "T04",
+      "region_id": "moracia",
+      "zone_id": "Z04",
+      "capacity_l": 22000,
+      "stock_l": 2000,
+      "measured_at": "2026-11-28T16:00:00Z",
+      "duplicate_of": null,
+      "status": "available_sample",
+      "is_sample": true
+    },
+    {
+      "id": "T05",
+      "region_id": "moracia",
+      "zone_id": "Z05",
+      "capacity_l": 22000,
+      "stock_l": 3000,
+      "measured_at": "2026-11-28T16:00:00Z",
+      "duplicate_of": null,
+      "status": "available_sample",
+      "is_sample": true
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "D01",
+      "region_id": "moracia",
+      "zone_id": "Z01",
+      "tank_id": "T01",
+      "litres": 5000,
+      "status": "planned",
+      "is_sample": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "R01",
+      "region_id": "moracia",
+      "zone_id": "Z01",
+      "litres": 4500,
+      "urgency": "critical",
+      "status": "open",
+      "recipient": "AyA (simulated)",
+      "is_sample": true,
+      "origin": "historical_sample_request"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "F01",
+      "region_id": "moracia",
+      "zone_id": "Z05",
+      "goal_crc": 4500000,
+      "confirmed_support_crc": 0,
+      "is_sample": true
+    }
+  ],
+  "pledges": [
+    {
+      "id": "P01",
+      "region_id": "moracia",
+      "campaign_id": "F01",
+      "amount_crc": 50000,
+      "status": "pledged",
+      "kind": "individual",
+      "is_sample": true
+    }
+  ]
+}

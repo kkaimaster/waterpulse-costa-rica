@@ -1,0 +1,509 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "cr-research-v1",
+  "operational": false,
+  "regions": [
+    {
+      "id": "iguanita",
+      "name": "Iguanita",
+      "locality": "Nicoya, Guanacaste",
+      "country_code": "CR",
+      "mode": "research_only",
+      "implementation_status": "not_implemented",
+      "category": "scarcity",
+      "problem": {
+        "en": "Near-dry springs led to severe rationing during October 2026; rainfall partly restored flows.",
+        "es": "Manantiales casi secos provocaron racionamiento severo en octubre de 2026; las lluvias recuperaron parte del caudal."
+      },
+      "existing_response": {
+        "en": "The association reportedly began asking AyA to assume the system.",
+        "es": "La asociación habría iniciado gestiones para que AyA asuma el sistema."
+      },
+      "short_term_proposal": {
+        "en": "Confirm reserve supply and accessible collection points.",
+        "es": "Confirmar suministro de reserva y puntos de acceso."
+      },
+      "long_term_proposal": {
+        "en": "Evaluate regional interconnection under authorized utility planning.",
+        "es": "Evaluar interconexión regional con el operador autorizado."
+      },
+      "feasibility_gate": {
+        "en": "Verify source yield, road access, hydraulic head, water quality and transfer agreement.",
+        "es": "Verificar caudal, acceso vial, carga hidráulica, calidad y acuerdo de transferencia."
+      },
+      "waterpulse_future_role": {
+        "en": "Track stock and outage requests if authorized.",
+        "es": "Registrar existencias y solicitudes si se autoriza."
+      },
+      "source_ids": [
+        "M2",
+        "M3"
+      ],
+      "population": null,
+      "current_supply_l_day": null,
+      "demand_l_day": null,
+      "gap_l_day": null,
+      "proposed_cost_crc": null,
+      "implementation_timeline": null,
+      "latitude": null,
+      "longitude": null,
+      "potential_funding": {
+        "en": "Authorized utility/public infrastructure programmes, grant or CSR channels subject to eligibility and approval; none committed.",
+        "es": "Programas de infraestructura pública o del operador autorizado, subvenciones o responsabilidad social sujetos a elegibilidad y aprobación; sin compromisos."
+      },
+      "historical_metrics": {
+        "reported_october_service_minutes_per_day": 10,
+        "period": "2026-10; approximate, not current"
+      },
+      "review_date": "2026-11-28",
+      "limits": {
+        "en": "Dated evidence; current status, site feasibility and local project costs need verification. Not an operating WaterPulse service.",
+        "es": "Evidencia fechada; verificar situación actual, viabilidad del sitio y costos locales. No es un servicio WaterPulse operativo."
+      }
+    },
+    {
+      "id": "pita-rayada",
+      "name": "Pita Rayada",
+      "locality": "Guanacaste; Pilangosta service area",
+      "country_code": "CR",
+      "mode": "research_only",
+      "implementation_status": "not_implemented",
+      "category": "scarcity",
+      "problem": {
+        "en": "Weak springs and an insufficient well led to reduced service.",
+        "es": "Caudales bajos y un pozo insuficiente redujeron el servicio."
+      },
+      "existing_response": {
+        "en": "Reports describe stream capture, manual chlorination and a new well under construction.",
+        "es": "Se reportó captación de quebrada, cloración manual y construcción de un pozo."
+      },
+      "short_term_proposal": {
+        "en": "Coordinate authorized safe-water distribution while testing sources.",
+        "es": "Coordinar distribución autorizada de agua segura durante pruebas."
+      },
+      "long_term_proposal": {
+        "en": "Assess new well yield and a validated treatment system if required.",
+        "es": "Evaluar caudal del nuevo pozo y tratamiento validado si se requiere."
+      },
+      "feasibility_gate": {
+        "en": "Hydrogeological study, microbiological and chemical testing, permits and power.",
+        "es": "Estudio hidrogeológico, análisis microbiológicos y químicos, permisos y energía."
+      },
+      "waterpulse_future_role": {
+        "en": "Track verified supply and refill requests.",
+        "es": "Registrar suministro verificado y solicitudes de recarga."
+      },
+      "source_ids": [
+        "M2",
+        "M3"
+      ],
+      "population": null,
+      "current_supply_l_day": null,
+      "demand_l_day": null,
+      "gap_l_day": null,
+      "proposed_cost_crc": null,
+      "implementation_timeline": null,
+      "latitude": null,
+      "longitude": null,
+      "potential_funding": {
+        "en": "Authorized utility/public infrastructure programmes, grant or CSR channels subject to eligibility and approval; none committed.",
+        "es": "Programas de infraestructura pública o del operador autorizado, subvenciones o responsabilidad social sujetos a elegibilidad y aprobación; sin compromisos."
+      },
+      "historical_metrics": {},
+      "review_date": "2026-11-28",
+      "limits": {
+        "en": "Dated evidence; current status, site feasibility and local project costs need verification. Not an operating WaterPulse service.",
+        "es": "Evidencia fechada; verificar situación actual, viabilidad del sitio y costos locales. No es un servicio WaterPulse operativo."
+      }
+    },
+    {
+      "id": "santa-rosa-cipreses",
+      "name": "Santa Rosa & Cipreses",
+      "locality": "Oreamuno, Cartago",
+      "country_code": "CR",
+      "mode": "research_only",
+      "implementation_status": "not_implemented",
+      "category": "contamination",
+      "problem": {
+        "en": "Court records describe detection of chlorothalonil degradation products and source closures.",
+        "es": "El expediente judicial describe detección de metabolitos de clorotalonil y cierres de nacientes."
+      },
+      "existing_response": {
+        "en": "Historical replacement supply by cisterns and tanks.",
+        "es": "Históricamente se usaron cisternas y tanques para suplir el agua."
+      },
+      "short_term_proposal": {
+        "en": "Use only alternative sources cleared by authorities; communicate restrictions.",
+        "es": "Usar únicamente fuentes alternativas autorizadas y comunicar restricciones."
+      },
+      "long_term_proposal": {
+        "en": "Compare alternative source and contaminant-specific treatment through qualified trials.",
+        "es": "Comparar fuente alternativa y tratamiento específico mediante ensayos calificados."
+      },
+      "feasibility_gate": {
+        "en": "Laboratory validation, disposal of treatment waste, regulatory approval.",
+        "es": "Validación de laboratorio, disposición de residuos y aprobación regulatoria."
+      },
+      "waterpulse_future_role": {
+        "en": "Track restriction notices and approved replacement supply, not certify water.",
+        "es": "Registrar avisos y suministro alternativo aprobado, sin certificar agua."
+      },
+      "source_ids": [
+        "R3"
+      ],
+      "population": null,
+      "current_supply_l_day": null,
+      "demand_l_day": null,
+      "gap_l_day": null,
+      "proposed_cost_crc": null,
+      "implementation_timeline": null,
+      "latitude": null,
+      "longitude": null,
+      "potential_funding": {
+        "en": "Authorized utility/public infrastructure programmes, grant or CSR channels subject to eligibility and approval; none committed.",
+        "es": "Programas de infraestructura pública o del operador autorizado, subvenciones o responsabilidad social sujetos a elegibilidad y aprobación; sin compromisos."
+      },
+      "historical_metrics": {},
+      "review_date": "2026-11-28",
+      "limits": {
+        "en": "Dated evidence; current status, site feasibility and local project costs need verification. Not an operating WaterPulse service.",
+        "es": "Evidencia fechada; verificar situación actual, viabilidad del sitio y costos locales. No es un servicio WaterPulse operativo."
+      }
+    },
+    {
+      "id": "crucitas",
+      "name": "Crucitas",
+      "locality": "San Carlos, Alajuela",
+      "country_code": "CR",
+      "mode": "research_only",
+      "implementation_status": "not_implemented",
+      "category": "contamination",
+      "problem": {
+        "en": "Mining-related environmental risks have prompted a government response for safe supply.",
+        "es": "Riesgos ambientales vinculados a minería motivaron una respuesta estatal para agua segura."
+      },
+      "existing_response": {
+        "en": "In 2024 the government announced regional Santa Rosa de Pocosol aqueduct expansion.",
+        "es": "En 2024 el Gobierno anunció ampliar el acueducto regional de Santa Rosa de Pocosol."
+      },
+      "short_term_proposal": {
+        "en": "Coordinate authorized safe-water delivery and road access.",
+        "es": "Coordinar entrega autorizada de agua segura y acceso vial."
+      },
+      "long_term_proposal": {
+        "en": "Support the approved independent safe-source network; verify existing works before proposing additions.",
+        "es": "Apoyar la red de fuente segura aprobada; verificar obras existentes antes de proponer ampliaciones."
+      },
+      "feasibility_gate": {
+        "en": "Confirm project status, source quality, permits, rights of way and affected communities.",
+        "es": "Confirmar estado, calidad, permisos, servidumbres y comunidades afectadas."
+      },
+      "waterpulse_future_role": {
+        "en": "Track delivery and infrastructure milestones if authorized.",
+        "es": "Registrar entregas y avances de infraestructura si se autoriza."
+      },
+      "source_ids": [
+        "R4"
+      ],
+      "population": null,
+      "current_supply_l_day": null,
+      "demand_l_day": null,
+      "gap_l_day": null,
+      "proposed_cost_crc": null,
+      "implementation_timeline": null,
+      "latitude": null,
+      "longitude": null,
+      "potential_funding": {
+        "en": "Authorized utility/public infrastructure programmes, grant or CSR channels subject to eligibility and approval; none committed.",
+        "es": "Programas de infraestructura pública o del operador autorizado, subvenciones o responsabilidad social sujetos a elegibilidad y aprobación; sin compromisos."
+      },
+      "historical_metrics": {
+        "historical_regional_budget_crc": 7000000000,
+        "historical_regional_beneficiaries": 26500,
+        "scope": "2024 announced wider regional project, not Crucitas alone; completion unverified"
+      },
+      "review_date": "2026-11-28",
+      "limits": {
+        "en": "Dated evidence; current status, site feasibility and local project costs need verification. Not an operating WaterPulse service.",
+        "es": "Evidencia fechada; verificar situación actual, viabilidad del sitio y costos locales. No es un servicio WaterPulse operativo."
+      }
+    },
+    {
+      "id": "brasilito",
+      "name": "Brasilito",
+      "locality": "Santa Cruz, Guanacaste",
+      "country_code": "CR",
+      "mode": "research_only",
+      "implementation_status": "not_implemented",
+      "category": "salinity_risk",
+      "problem": {
+        "en": "Coastal aquifers face drought and salinization vulnerability; historical adaptation work covered Brasilito.",
+        "es": "Acuíferos costeros son vulnerables a sequía y salinización; Brasilito participó en adaptación histórica."
+      },
+      "existing_response": {
+        "en": "Nimboyores climate-adaptation and coastal water supply initiatives.",
+        "es": "Iniciativas de adaptación de Nimboyores y abastecimiento costero."
+      },
+      "short_term_proposal": {
+        "en": "Review salinity and supply data and coordinate verified replacement sources if needed.",
+        "es": "Revisar salinidad y caudales; coordinar fuentes verificadas si hace falta."
+      },
+      "long_term_proposal": {
+        "en": "Optimize approved Nimboyores/coastal network with sustainable extraction and monitoring.",
+        "es": "Optimizar red aprobada de Nimboyores/costa con extracción sostenible y monitoreo."
+      },
+      "feasibility_gate": {
+        "en": "Aquifer studies, salinity trends, demand and capacity, extraction rights and network hydraulics.",
+        "es": "Estudios de acuífero, salinidad, demanda, capacidad, concesiones e hidráulica."
+      },
+      "waterpulse_future_role": {
+        "en": "Track source restrictions, stock and approved allocations.",
+        "es": "Registrar restricciones, existencias y asignaciones autorizadas."
+      },
+      "source_ids": [
+        "R5",
+        "R5B"
+      ],
+      "population": null,
+      "current_supply_l_day": null,
+      "demand_l_day": null,
+      "gap_l_day": null,
+      "proposed_cost_crc": null,
+      "implementation_timeline": null,
+      "latitude": null,
+      "longitude": null,
+      "potential_funding": {
+        "en": "Authorized utility/public infrastructure programmes, grant or CSR channels subject to eligibility and approval; none committed.",
+        "es": "Programas de infraestructura pública o del operador autorizado, subvenciones o responsabilidad social sujetos a elegibilidad y aprobación; sin compromisos."
+      },
+      "historical_metrics": {},
+      "review_date": "2026-11-28",
+      "limits": {
+        "en": "Dated evidence; current status, site feasibility and local project costs need verification. Not an operating WaterPulse service.",
+        "es": "Evidencia fechada; verificar situación actual, viabilidad del sitio y costos locales. No es un servicio WaterPulse operativo."
+      }
+    },
+    {
+      "id": "hatillo",
+      "name": "Hatillo",
+      "locality": "San José, San José",
+      "country_code": "CR",
+      "mode": "research_only",
+      "implementation_status": "not_implemented",
+      "category": "urban_shortage",
+      "problem": {
+        "en": "Historical rationing and interruptions are documented in court records.",
+        "es": "Expedientes judiciales documentan racionamientos e interrupciones históricas."
+      },
+      "existing_response": {
+        "en": "Court records refer to scheduled rationing, alternate supply and work on unaccounted water.",
+        "es": "Expedientes mencionan horarios, abastecimiento alterno y reducción de agua no contabilizada."
+      },
+      "short_term_proposal": {
+        "en": "Communicate confirmed outages and accessible emergency collection.",
+        "es": "Comunicar cortes confirmados y puntos accesibles de emergencia."
+      },
+      "long_term_proposal": {
+        "en": "Evaluate PAAM/network expansion and loss reduction with AyA; PAAM timeline needs verification.",
+        "es": "Evaluar ampliación PAAM y reducción de pérdidas con AyA; verificar cronograma."
+      },
+      "feasibility_gate": {
+        "en": "Hydraulic modelling, pressure and leakage measurements, existing project status.",
+        "es": "Modelación hidráulica, presión, fugas y estado de proyectos existentes."
+      },
+      "waterpulse_future_role": {
+        "en": "Track district-level requests and distribution coverage.",
+        "es": "Registrar solicitudes y cobertura por distrito."
+      },
+      "source_ids": [
+        "R6",
+        "R6B"
+      ],
+      "population": null,
+      "current_supply_l_day": null,
+      "demand_l_day": null,
+      "gap_l_day": null,
+      "proposed_cost_crc": null,
+      "implementation_timeline": null,
+      "latitude": null,
+      "longitude": null,
+      "potential_funding": {
+        "en": "Authorized utility/public infrastructure programmes, grant or CSR channels subject to eligibility and approval; none committed.",
+        "es": "Programas de infraestructura pública o del operador autorizado, subvenciones o responsabilidad social sujetos a elegibilidad y aprobación; sin compromisos."
+      },
+      "historical_metrics": {},
+      "review_date": "2026-11-28",
+      "limits": {
+        "en": "Dated evidence; current status, site feasibility and local project costs need verification. Not an operating WaterPulse service.",
+        "es": "Evidencia fechada; verificar situación actual, viabilidad del sitio y costos locales. No es un servicio WaterPulse operativo."
+      }
+    },
+    {
+      "id": "meleruk",
+      "name": "Meleruk",
+      "locality": "Bratsi, Talamanca, Limón",
+      "country_code": "CR",
+      "mode": "research_only",
+      "implementation_status": "not_implemented",
+      "category": "limited_access",
+      "problem": {
+        "en": "UTN reports a need to strengthen drinking-water availability, continuity and quality.",
+        "es": "UTN informa la necesidad de fortalecer disponibilidad, continuidad y calidad del agua."
+      },
+      "existing_response": {
+        "en": "UTN is conducting hydrogeological feasibility work for a future well.",
+        "es": "UTN realiza estudios hidrogeológicos para un futuro pozo."
+      },
+      "short_term_proposal": {
+        "en": "Coordinate with community authorities on safe interim water access.",
+        "es": "Coordinar acceso provisional seguro con autoridades comunitarias."
+      },
+      "long_term_proposal": {
+        "en": "Evaluate a well and gravity distribution, with rainwater only for appropriate approved uses.",
+        "es": "Evaluar pozo y distribución por gravedad; lluvia solo para usos apropiados autorizados."
+      },
+      "feasibility_gate": {
+        "en": "Community-led consent, field study, topography, land access and quality approval.",
+        "es": "Consentimiento comunitario, estudio de campo, topografía, terreno y aprobación de calidad."
+      },
+      "waterpulse_future_role": {
+        "en": "Record aggregate service needs only if community authorizes.",
+        "es": "Registrar necesidades agregadas solo con autorización comunitaria."
+      },
+      "source_ids": [
+        "R7"
+      ],
+      "population": null,
+      "current_supply_l_day": null,
+      "demand_l_day": null,
+      "gap_l_day": null,
+      "proposed_cost_crc": null,
+      "implementation_timeline": null,
+      "latitude": null,
+      "longitude": null,
+      "potential_funding": {
+        "en": "Authorized utility/public infrastructure programmes, grant or CSR channels subject to eligibility and approval; none committed.",
+        "es": "Programas de infraestructura pública o del operador autorizado, subvenciones o responsabilidad social sujetos a elegibilidad y aprobación; sin compromisos."
+      },
+      "historical_metrics": {},
+      "review_date": "2026-11-28",
+      "limits": {
+        "en": "Dated evidence; current status, site feasibility and local project costs need verification. Not an operating WaterPulse service.",
+        "es": "Evidencia fechada; verificar situación actual, viabilidad del sitio y costos locales. No es un servicio WaterPulse operativo."
+      }
+    },
+    {
+      "id": "coronado",
+      "name": "Coronado",
+      "locality": "San Rafael, Vázquez de Coronado, San José",
+      "country_code": "CR",
+      "mode": "research_only",
+      "implementation_status": "not_implemented",
+      "category": "possible_contamination",
+      "problem": {
+        "en": "A possible dairy-related contamination incident led to a treatment plant suspension in September 2026.",
+        "es": "Un posible incidente vinculado a lecherías ocasionó suspensión de planta en septiembre de 2026."
+      },
+      "existing_response": {
+        "en": "AyA reported sampling and intended temporary cistern supply.",
+        "es": "AyA informó muestreo y abastecimiento temporal mediante cisternas."
+      },
+      "short_term_proposal": {
+        "en": "Follow authorized intake isolation and safe-water notices; verify current service.",
+        "es": "Seguir aislamiento autorizado y avisos de agua segura; verificar servicio actual."
+      },
+      "long_term_proposal": {
+        "en": "Evaluate source protection and treatment according to verified contaminant.",
+        "es": "Evaluar protección de fuente y tratamiento según contaminante verificado."
+      },
+      "feasibility_gate": {
+        "en": "Laboratory confirmation, catchment inspection, agricultural coordination and approvals.",
+        "es": "Confirmación de laboratorio, inspección de cuenca, coordinación agropecuaria y permisos."
+      },
+      "waterpulse_future_role": {
+        "en": "Track official notices and alternate delivery without safety certification.",
+        "es": "Registrar avisos oficiales y entregas alternativas sin certificar calidad."
+      },
+      "source_ids": [
+        "R8"
+      ],
+      "population": null,
+      "current_supply_l_day": null,
+      "demand_l_day": null,
+      "gap_l_day": null,
+      "proposed_cost_crc": null,
+      "implementation_timeline": null,
+      "latitude": null,
+      "longitude": null,
+      "potential_funding": {
+        "en": "Authorized utility/public infrastructure programmes, grant or CSR channels subject to eligibility and approval; none committed.",
+        "es": "Programas de infraestructura pública o del operador autorizado, subvenciones o responsabilidad social sujetos a elegibilidad y aprobación; sin compromisos."
+      },
+      "historical_metrics": {},
+      "review_date": "2026-11-28",
+      "limits": {
+        "en": "Dated evidence; current status, site feasibility and local project costs need verification. Not an operating WaterPulse service.",
+        "es": "Evidencia fechada; verificar situación actual, viabilidad del sitio y costos locales. No es un servicio WaterPulse operativo."
+      }
+    },
+    {
+      "id": "los-angeles-grecia",
+      "name": "Los Ángeles de Grecia",
+      "locality": "Grecia, Alajuela",
+      "country_code": "CR",
+      "mode": "research_only",
+      "implementation_status": "not_implemented",
+      "category": "water_balance",
+      "problem": {
+        "en": "The 2026 CGR audit records a negative water balance and incomplete production metering.",
+        "es": "La auditoría CGR de 2026 registra balance negativo y macromedición incompleta."
+      },
+      "existing_response": {
+        "en": "CGR recorded 100% customer metering, 50% production metering in 2025.",
+        "es": "CGR registró 100% de micromedición y 50% de macromedición en 2025."
+      },
+      "short_term_proposal": {
+        "en": "Validate meters and update the water balance.",
+        "es": "Validar medidores y actualizar balance hídrico."
+      },
+      "long_term_proposal": {
+        "en": "Close production-metering gaps and investigate real water losses before new supply sizing.",
+        "es": "Completar macromedición e investigar pérdidas reales antes de dimensionar nueva oferta."
+      },
+      "feasibility_gate": {
+        "en": "Verify latest audit response, meter calibration, network losses and source yields.",
+        "es": "Verificar respuesta a auditoría, calibración, pérdidas y caudales."
+      },
+      "waterpulse_future_role": {
+        "en": "Track measured production, demand and data gaps in a future module.",
+        "es": "Registrar producción, demanda y brechas medidas en un módulo futuro."
+      },
+      "source_ids": [
+        "R9"
+      ],
+      "population": null,
+      "current_supply_l_day": null,
+      "demand_l_day": null,
+      "gap_l_day": null,
+      "proposed_cost_crc": null,
+      "implementation_timeline": null,
+      "latitude": null,
+      "longitude": null,
+      "potential_funding": {
+        "en": "Authorized utility/public infrastructure programmes, grant or CSR channels subject to eligibility and approval; none committed.",
+        "es": "Programas de infraestructura pública o del operador autorizado, subvenciones o responsabilidad social sujetos a elegibilidad y aprobación; sin compromisos."
+      },
+      "historical_metrics": {
+        "water_balance_2026": "negative",
+        "micrometer_coverage_2025_percent": 100,
+        "macrometer_coverage_2025_percent": 50,
+        "scope": "CGR audit Annex 1, operator 04192-2014"
+      },
+      "review_date": "2026-11-28",
+      "limits": {
+        "en": "Dated evidence; current status, site feasibility and local project costs need verification. Not an operating WaterPulse service.",
+        "es": "Evidencia fechada; verificar situación actual, viabilidad del sitio y costos locales. No es un servicio WaterPulse operativo."
+      }
+    }
+  ]
+}

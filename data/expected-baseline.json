@@ -1,0 +1,83 @@
+{
+  "is_sample": true,
+  "population": 1500,
+  "capacity_l": 110000,
+  "known_stock_l": 12000,
+  "demand_l": 22500,
+  "allocated_l": 12000,
+  "deficit_l": 10500,
+  "fulfillment_percent": 53.33,
+  "pooled_plan": [
+    {
+      "zone_id": "Z01",
+      "demand_l": 6000,
+      "allocated_l": 3200,
+      "deficit_l": 2800,
+      "net_transfer_l": 1700
+    },
+    {
+      "zone_id": "Z02",
+      "demand_l": 4500,
+      "allocated_l": 2400,
+      "deficit_l": 2100,
+      "net_transfer_l": -600
+    },
+    {
+      "zone_id": "Z03",
+      "demand_l": 3750,
+      "allocated_l": 2000,
+      "deficit_l": 1750,
+      "net_transfer_l": -500
+    },
+    {
+      "zone_id": "Z04",
+      "demand_l": 3750,
+      "allocated_l": 2000,
+      "deficit_l": 1750,
+      "net_transfer_l": 0
+    },
+    {
+      "zone_id": "Z05",
+      "demand_l": 4500,
+      "allocated_l": 2400,
+      "deficit_l": 2100,
+      "net_transfer_l": -600
+    }
+  ],
+  "local_only_plan": [
+    {
+      "zone_id": "Z01",
+      "demand_l": 6000,
+      "allocated_l": 1500,
+      "deficit_l": 4500
+    },
+    {
+      "zone_id": "Z02",
+      "demand_l": 4500,
+      "allocated_l": 3000,
+      "deficit_l": 1500
+    },
+    {
+      "zone_id": "Z03",
+      "demand_l": 3750,
+      "allocated_l": 2500,
+      "deficit_l": 1250
+    },
+    {
+      "zone_id": "Z04",
+      "demand_l": 3750,
+      "allocated_l": 2000,
+      "deficit_l": 1750
+    },
+    {
+      "zone_id": "Z05",
+      "demand_l": 4500,
+      "allocated_l": 3000,
+      "deficit_l": 1500
+    }
+  ],
+  "transfer_l": 1700,
+  "planned_delivery_not_counted_l": 5000,
+  "pledged_crc": 50000,
+  "received_real_crc": 0
+}

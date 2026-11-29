@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "is_sample": true,
+  "use": "Independent modifications of the baseline, never append into baseline totals. Reset between cases.",
+  "cases": [
+    {
+      "id": "MISSING",
+      "patch": {
+        "tank_id": "T01",
+        "stock_l": null
+      },
+      "expected": "No definitive plan; unknown stock clearly shown."
+    },
+    {
+      "id": "STALE",
+      "patch": {
+        "tank_id": "T01",
+        "measured_at": "2026-11-26T16:00:00Z"
+      },
+      "expected": "Stale at replay clock; block definitive plan."
+    },
+    {
+      "id": "DUPLICATE",
+      "append_tank": {
+        "id": "T08",
+        "region_id": "moracia",
+        "zone_id": "Z01",
+        "capacity_l": 22000,
+        "stock_l": 1500,
+        "measured_at": "2026-11-28T16:00:00Z",
+        "duplicate_of": "T01",
+        "status": "available_sample",
+        "is_sample": true
+      },
+      "expected": "Preserve both; unresolved pair excluded from usable stock; block definitive plan."
+    },
+    {
+      "id": "INVALID",
+      "patch": {
+        "tank_id": "T01",
+        "stock_l": 23000
+      },
+      "expected": "Reject write; capacity not exceeded."
+    },
+    {
+      "id": "ZERO",
+      "patch": {
+        "tank_id": "T01",
+        "stock_l": 0
+      },
+      "expected": "Known zero, not unknown."
+    },
+    {
+      "id": "FUTURE",
+      "patch": {
+        "tank_id": "T01",
+        "measured_at": "2026-11-29T16:00:00Z"
+      },
+      "expected": "Future relative to replay clock; block definitive plan."
+    }
+  ]
+}
