@@ -38,7 +38,7 @@ export class CloudBackend implements Backend {
     const { error } = await this.client.auth.signInAnonymously({ options: { captchaToken } });
     if (error) {
       if (/anonymous/i.test(error.message)) throw new Error('ANONYMOUS_DISABLED');
-      throw new Error(error.message);
+      throw new Error(error.code ?? 'AUTH_FAILED');
     }
   }
 
