@@ -128,19 +128,27 @@ Step 4 - Tell me to continue (or run yourself):
   with the new URLs in .env (VITE_APP_URL / VITE_SITE_URL).
 
 ===========================================================================
-6) PRODUCTION DEPLOY (Cloudflare Pages) - blocked while you are away
+6) GITHUB STATE (COMPLETED WHILE YOU WERE AWAY)
 ===========================================================================
-Run on this machine when you are back:
-  npx wrangler login        (opens browser; click Allow)
-  npx wrangler pages project create waterpulse-cr-app
-  npx wrangler pages project create waterpulse-cr-site
-  npx wrangler pages deploy apps/pwa/dist   --project-name waterpulse-cr-app
-  npx wrangler pages deploy apps/website/dist --project-name waterpulse-cr-site
-(or connect the GitHub repo to Pages in the dashboard; _redirects/_headers already
- in both build outputs). After URLs exist, rebuild with VITE_APP_URL/VITE_SITE_URL
- set to the final Pages URLs and set the Supabase Auth "Site URL" to the app URL.
-GitHub branch push is also pending (no credentials step done in this session;
-run: git push -u origin feature/wp03-scaffold and open the PR when ready).
+- Branch feature/wp03-scaffold WAS PUSHED successfully to
+  https://github.com/kkaimaster/waterpulse-costa-rica (16 commits, all small,
+  no .env/reference/review ever committed).
+- GitHub Actions CI (.github/workflows/ci.yml) runs on every push: npm ci, lint,
+  typecheck, unit tests, both production builds, tracked-file secret scan.
+  CI run #1 on commit ce1a28d COMPLETED SUCCESSFULLY (verified on the GitHub
+  Actions page, 2026-11-29).
+- Open/merge this PR to get everything into main (or push main directly):
+  https://github.com/kkaimaster/waterpulse-costa-rica/pull/new/feature/wp03-scaffold
+- Production Cloudflare Pages deploy still needs your interactive login:
+    npx wrangler login
+    npx wrangler pages project create waterpulse-cr-app
+    npx wrangler pages project create waterpulse-cr-site
+    npx wrangler pages deploy apps/pwa/dist     --project-name waterpulse-cr-app
+    npx wrangler pages deploy apps/website/dist --project-name waterpulse-cr-site
+  then rebuild both dists with the final VITE_APP_URL/VITE_SITE_URL pointing at
+  the Pages URLs and set the Supabase Auth "Site URL" to the app URL.
+  (_redirects/_headers are already in both build outputs; quick-tunnel previews
+  above remain live in the meantime.)
 
 ===========================================================================
 7) SECURITY CLEANUP YOU SHOULD DO (2 minutes)
