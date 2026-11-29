@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-11-29T14:29:56.741Z",
+  "commit": "2da7489befcc3807fb9cc06abb28000ffd36b5f9",
+  "deployments": [
+    {
+      "surface": "pwa",
+      "url": "https://waterpulse-cr-app.pages.dev",
+      "rootStatus": 200,
+      "deepLinkStatus": 200,
+      "release": {
+        "project": "WaterPulse Costa Rica",
+        "surface": "pwa",
+        "version": "0.1.0",
+        "commit": "2da7489befcc3807fb9cc06abb28000ffd36b5f9",
+        "built_at": "2026-11-29T14:29:15.956Z"
+      },
+      "securityHeaders": {
+        "csp": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com https://vukevfvgsjaofrqlrrsn.supabase.co wss://vukevfvgsjaofrqlrrsn.supabase.co; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'",
+        "nosniff": true,
+        "frameOptions": "DENY"
+      }
+    },
+    {
+      "surface": "website",
+      "url": "https://waterpulse-cr-site.pages.dev",
+      "rootStatus": 200,
+      "deepLinkStatus": 200,
+      "release": {
+        "project": "WaterPulse Costa Rica",
+        "surface": "website",
+        "version": "0.1.0",
+        "commit": "2da7489befcc3807fb9cc06abb28000ffd36b5f9",
+        "built_at": "2026-11-29T14:29:17.250Z"
+      },
+      "securityHeaders": {
+        "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'",
+        "nosniff": true,
+        "frameOptions": "DENY"
+      }
+    }
+  ]
+}
