@@ -64,11 +64,15 @@ begin
   if s.revision<>p_revision then raise exception 'REVISION_CONFLICT'; end if;
   if p_capacity is null or p_capacity<1 or p_capacity>10000000 then raise exception 'INVALID_CAPACITY'; end if;
   if p_status not in ('available_sample','unavailable_sample') then raise exception 'INVALID_STATUS'; end if;
+  if exists (select 1 from jsonb_array_elements(s.state->'tanks') t
+             where t.value->>'id'=p_tank_id
+               and jsonb_typeof(t.value->'stock_l')='number'
+               and (t.value->>'stock_l')::numeric > p_capacity) then
+    raise exception 'CAPACITY';
+  end if;
   s.state:=jsonb_set(s.state,'{tanks}',(
     select jsonb_agg(case
-      when value->>'id'=p_tank_id then
-        case when (value->>'stock_l')::numeric > p_capacity then value||jsonb_build_object('capacity_l',to_jsonb(p_capacity),'stock_l','null'::jsonb)
-             else value||jsonb_build_object('capacity_l',to_jsonb(p_capacity)) end
+      when value->>'id'=p_tank_id then value||jsonb_build_object('capacity_l',to_jsonb(p_capacity))
       else value end)
     from jsonb_array_elements(s.state->'tanks')));
   perform waterpulse_private.calculate(s.state);
