@@ -37,7 +37,7 @@ test.describe('Core demo task (PWA)', () => {
 
     // Persistence: reload the page and open the plan from the list — must match exactly.
     await page.reload();
-    await page.getByRole('link', { name: 'Plans' }).click();
+    await page.getByRole('link', { name: 'Plans', exact: true }).click();
     const row = page.locator('table a[href^="/plans/"]').first();
     await expect(row).toBeVisible();
     await row.click();
@@ -49,13 +49,13 @@ test.describe('Core demo task (PWA)', () => {
     await page.goto('/');
 
     // Spanish switch persists across reload.
-    await page.getByLabel('Language').selectOption('es');
+    await page.locator('select[aria-label="Language"]').selectOption('es');
     await expect(page.locator('div[role="note"]')).toContainText('EJEMPLO');
     await page.reload();
     await expect(page.locator('div[role="note"]')).toContainText('EJEMPLO');
 
     // Dark theme flips the document dataset.
-    const theme = page.getByLabel('Tema');
+    const theme = page.locator('select[aria-label="Tema"]');
     await theme.selectOption('dark');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 

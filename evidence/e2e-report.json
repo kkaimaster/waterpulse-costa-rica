@@ -107,7 +107,7 @@
           "specs": [
             {
               "title": "loads, previews pooled allocation, saves and retrieves the same plan",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -120,48 +120,18 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 5419,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('div[role=\"note\"]')\nExpected substring: \u001b[32m\"SAMPLE data\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('div[role=\"note\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('div[role=\"note\"]')\u001b[22m\n",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('div[role=\"note\"]')\nExpected substring: \u001b[32m\"SAMPLE data\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('div[role=\"note\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('div[role=\"note\"]')\u001b[22m\n\n    at C:\\Users\\USER\\Downloads\\waterpulse-costa-rica\\tests\\e2e\\core.spec.ts:7:52",
-                        "location": {
-                          "file": "C:\\Users\\USER\\Downloads\\waterpulse-costa-rica\\tests\\e2e\\core.spec.ts",
-                          "column": 52,
-                          "line": 7
-                        },
-                        "snippet": " \u001b[90m  5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m  6 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  7 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'div[role=\"note\"]'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'SAMPLE data'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  8 |\u001b[39m     \u001b[90m// The backend may be cloud or labelled local preview; both are acceptable states for this test.\u001b[39m\n \u001b[90m  9 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { level\u001b[33m:\u001b[39m \u001b[35m1\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 10 |\u001b[39m"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "C:\\Users\\USER\\Downloads\\waterpulse-costa-rica\\tests\\e2e\\core.spec.ts",
-                            "column": 52,
-                            "line": 7
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('div[role=\"note\"]')\nExpected substring: \u001b[32m\"SAMPLE data\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('div[role=\"note\"]') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('div[role=\"note\"]')\u001b[22m\n\n\n   5 |     await page.goto('/');\n   6 |\n>  7 |     await expect(page.locator('div[role=\"note\"]')).toContainText('SAMPLE data');\n     |                                                    ^\n   8 |     // The backend may be cloud or labelled local preview; both are acceptable states for this test.\n   9 |     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();\n  10 |\n    at C:\\Users\\USER\\Downloads\\waterpulse-costa-rica\\tests\\e2e\\core.spec.ts:7:52"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 1289,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T09:04:47.635Z",
+                      "startTime": "2026-11-29T09:12:56.611Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "C:\\Users\\USER\\Downloads\\waterpulse-costa-rica\\test-results\\core-Core-demo-task-PWA-lo-dc58f-and-retrieves-the-same-plan-chromium\\error-context.md"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "C:\\Users\\USER\\Downloads\\waterpulse-costa-rica\\tests\\e2e\\core.spec.ts",
-                        "column": 52,
-                        "line": 7
-                      }
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "d064c8ac994e44e7c99b-f86394c32f5ef6f73764",
@@ -171,7 +141,7 @@
             },
             {
               "title": "exposes language, theme and research library states",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -182,42 +152,20 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "timedOut",
-                      "duration": 45046,
-                      "error": {
-                        "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m",
-                        "stack": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
-                      },
-                      "errors": [
-                        {
-                          "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
-                        },
-                        {
-                          "location": {
-                            "file": "C:\\Users\\USER\\Downloads\\waterpulse-costa-rica\\tests\\e2e\\core.spec.ts",
-                            "column": 39,
-                            "line": 52
-                          },
-                          "message": "Error: locator.selectOption: Test timeout of 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Language')\u001b[22m\n\n\n  50 |\n  51 |     // Spanish switch persists across reload.\n> 52 |     await page.getByLabel('Language').selectOption('es');\n     |                                       ^\n  53 |     await expect(page.locator('div[role=\"note\"]')).toContainText('EJEMPLO');\n  54 |     await page.reload();\n  55 |     await expect(page.locator('div[role=\"note\"]')).toContainText('EJEMPLO');\n    at C:\\Users\\USER\\Downloads\\waterpulse-costa-rica\\tests\\e2e\\core.spec.ts:52:39"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 974,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T09:04:54.035Z",
+                      "startTime": "2026-11-29T09:12:58.175Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "C:\\Users\\USER\\Downloads\\waterpulse-costa-rica\\test-results\\core-Core-demo-task-PWA-ex-a3c44-and-research-library-states-chromium\\error-context.md"
-                        }
-                      ]
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "d064c8ac994e44e7c99b-08df37a7943638b68ff3",
@@ -255,15 +203,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 479,
+                      "duration": 287,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T09:05:39.991Z",
+                      "startTime": "2026-11-29T09:12:59.181Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -289,15 +237,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 465,
+                      "duration": 393,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T09:05:40.748Z",
+                      "startTime": "2026-11-29T09:12:59.479Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -323,15 +271,15 @@
                   "projectName": "chromium",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 257,
+                      "duration": 274,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T09:05:41.237Z",
+                      "startTime": "2026-11-29T09:12:59.883Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -351,11 +299,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-29T09:04:45.207Z",
-    "duration": 56974.433000000005,
-    "expected": 3,
+    "startTime": "2026-11-29T09:12:55.146Z",
+    "duration": 5414.564,
+    "expected": 5,
     "skipped": 0,
-    "unexpected": 2,
+    "unexpected": 0,
     "flaky": 0
   }
 }
