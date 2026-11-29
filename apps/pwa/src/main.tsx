@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
 import { readEnv } from './lib/backend';
 import type { Backend, SessionData } from './lib/backend';
 import { CloudBackend } from './lib/cloud';
@@ -39,15 +40,17 @@ if (!root) throw new Error('#root missing');
 
 createRoot(root).render(
   <StrictMode>
-    <AppProvider
-      lang={initialLangValue()}
-      theme={initialThemeValue()}
-      backend={boot.backend}
-      mode={boot.mode}
-      reason={boot.reason}
-      initialSession={boot.session}
-    >
-      <App />
-    </AppProvider>
+    <BrowserRouter>
+      <AppProvider
+        lang={initialLangValue()}
+        theme={initialThemeValue()}
+        backend={boot.backend}
+        mode={boot.mode}
+        reason={boot.reason}
+        initialSession={boot.session}
+      >
+        <App />
+      </AppProvider>
+    </BrowserRouter>
   </StrictMode>,
 );
